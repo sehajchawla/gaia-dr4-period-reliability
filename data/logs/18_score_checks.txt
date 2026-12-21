@@ -58,3 +58,8 @@ N score(no P)>=0.8: 17334  of which > 200 h: 8.0%
  20-50     12.7                11.1               8.6                         9.3               7.0                  10.0
 50-200     14.3                11.6               6.2                         7.0               2.9                  11.5
   >200     10.3                 3.3               0.0                         0.0               1.7                   8.0
+== 6. labels independent of Gaia: the same model without the LCDB periods from sparse-data inversion (SurvA = LCI-W),
+      which can include Gaia DR2 photometry; 10-fold out-of-fold, evaluated on all remaining U>=2 and on U=3
+removed 1084  remaining N 14484  U=3 3695
+trained without LCI-W  AUC 0.841  AUC(U=3) 0.895  Brier 0.142  precision at p>=0.8 0.881 (retained 0.497)  U=3: precision at p>=0.8 0.953 (retained 0.588)
+adopted model, same objects  AUC 0.842  AUC(U=3) 0.898  Brier 0.141  precision at p>=0.8 0.880 (retained 0.504)  U=3: precision at p>=0.8 0.952 (retained 0.588)

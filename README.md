@@ -51,7 +51,7 @@ Where each number in the paper comes from:
 | `14_checks.py`, `17_more_numbers.py` | the remaining numbers quoted in the text, the examples in Table 4, LCDB reference types (Table 10, Appendix B), the Melpomene, Boliviana and Quaoar rows of Table 9 |
 | `15_satellites.py` | planetary satellites and Phoebe: satellite rows of Table 9 (Appendix A) and periodograms (`data/satellites.csv`) |
 | `16_window.py` | spectral window of the DR4 sampling (`data/spectral_window.csv`) |
-| `18_score_checks.py` | classifier comparison (Table 6, `data/score_model_comparison.csv`), held-out test, precision/recall/accuracy (Table 7, `data/score_thresholds.csv`), period-distribution figure (`fig6_period_dist.png`, Figure 7 of the paper; `data/period_dist_score.csv`) |
+| `18_score_checks.py` | classifier comparison (Table 6, `data/score_model_comparison.csv`), held-out test, precision/recall/accuracy (Table 7, `data/score_thresholds.csv`), test without sparse-inversion labels (Appendix B), period-distribution figure (`fig6_period_dist.png`, Figure 7 of the paper; `data/period_dist_score.csv`) |
 | `19_example_lightcurves.py` | example lightcurves (`fig7_lightcurves.png`, Figure 4 of the paper; epochs with geometry saved in `data/examples/`) |
 | `20_u3_numbers.py` | the numbers for the $U=3$ sample used in the main text, the breakdown of wrong periods (Table 3), the $U=3$ column of Table 5, AUC uncertainties, calibration in score bins, selection function and period distribution (Table 8), permutation importance on held-out data (`data/numbers_20.txt`, `data/selection_function.csv`, `data/calibration_bins.csv`, `data/period_dist_score_oof.csv`) |
 

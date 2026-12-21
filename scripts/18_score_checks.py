@@ -5,6 +5,7 @@
 3. A single held-out test set (80/20 split), in addition to the cross-validation.
 4. Precision, recall, accuracy and F1 at fixed thresholds of the out-of-fold score.
 5. Distribution of DR4 periods for the whole catalog, for solutions with a high score, and for the LCDB.
+6. The same model without the LCDB periods from sparse-data inversion, which can include Gaia photometry (Appendix B).
 Writes data/score_model_comparison.csv, data/score_thresholds.csv, data/period_dist_score.csv and figures/fig6_period_dist.png."""
 import importlib.util, os, sys, warnings
 import numpy as np, pandas as pd
@@ -125,3 +126,16 @@ for lab_, P_, w, kw in (('DR4, all', v.P_abs, None, dict(color='0.5', lw=1.2)),
     c, _ = np.histogram(np.log10(P_), lb); ax.stairs(c / c.sum() / np.diff(lb), lb, label=f'{lab_} ({len(P_):,})', **kw)
 ax.set_xlabel('$\\log_{10}$ period (h)'); ax.set_ylabel('Density'); ax.set_ylim(0, 2.6); ax.legend(fontsize=6, frameon=False, loc='upper right')
 fig.tight_layout(); fig.savefig('figures/fig6_period_dist.png'); plt.close()
+
+pr('== 6. labels independent of Gaia: the same model without the LCDB periods from sparse-data inversion (SurvA = LCI-W),')
+pr('      which can include Gaia DR2 photometry; 10-fold out-of-fold, evaluated on all remaining U>=2 and on U=3')
+Ls = pd.read_csv('data/lcdb_summary.csv', low_memory=False)[['NUMBER', 'SurvA']].drop_duplicates('NUMBER')
+sa = d[['number_mp']].merge(m[['number_mp', 'NUMBER']].drop_duplicates('number_mp'), on='number_mp', how='left').merge(Ls, on='NUMBER', how='left').SurvA.values
+keep = sa != 'LCI-W'
+pk = cross_val_predict(models['Gradient-boosted trees (adopted)'], X[keep], y[keep], cv=cv, method='predict_proba')[:, 1]
+pa = P['Gradient-boosted trees (adopted)'][keep]; yk, u3k = y[keep], u3[keep]
+pr('removed', int((~keep).sum()), ' remaining N', int(keep.sum()), ' U=3', int(u3k.sum()))
+for name, q in (('trained without LCI-W', pk), ('adopted model, same objects', pa)):
+    pr(name, ' AUC %.3f  AUC(U=3) %.3f  Brier %.3f  precision at p>=0.8 %.3f (retained %.3f)  U=3: precision at p>=0.8 %.3f (retained %.3f)' % (
+       roc_auc_score(yk, q), roc_auc_score(yk[u3k], q[u3k]), brier_score_loss(yk, q), yk[q >= .8].mean(), (q >= .8).mean(),
+       yk[u3k][q[u3k] >= .8].mean(), (q[u3k] >= .8).mean()))
