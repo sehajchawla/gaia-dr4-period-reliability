@@ -1,14 +1,11 @@
 data/lcdb/
 data/epochs/
-data/epochs_log*.txt
-data/alias_pilot.csv
+data/logs/*_[0-3].txt
 __pycache__/
-data/sim_log*.txt
 paper/latex/*.aux
 paper/latex/*.log
 paper/latex/*.fls
 paper/latex/*.fdb_latexmk
 paper/latex/*.blg
 paper/latex/*.out
-paper/latex/build.log
-paper/latex/refs_raw.bib
+paper/latex/*.synctex.gz

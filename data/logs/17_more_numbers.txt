@@ -1,3 +1,4 @@
+LCDB summary entries: 36259
 == sample
 rows 55539  type counts of unnumbered: {2: 17, 3: 9, 4: 3}
 |P|>9000 h: 22  exactly 9999 h: 4  with LCDB U>=2: [2.699, 10.344, 45.189, 82.44]
@@ -66,6 +67,8 @@ doubled total 216
       1497    Tampere  3.30237  3  0.42   18.962  2.531 14.535                     0      0.82           0.62                     86 none
       1804 Chebotarev  4.02600  3  0.48 1237.553  0.039 11.923                    24      0.76           0.01                     71 none
       2304     Slavia  2.91660 3-  0.29    4.162 11.534 16.458                     8      0.86           0.63                     69 none
+      5186     Donalu  3.15300  3  0.37   14.772  3.249 15.224                     8      0.78           0.19                     69 none
+      4954       Eric 12.05600  3  0.80   12.056  3.981  3.981                     8      0.54           0.92                     77 none
 == unrelated failures (not alias member, not within 10%, no simple ratio)
 N 3498 22.5 % ; P>50 35.6  P>200 17.6  bit4 11.4 vs correct 2.5  bit3 49.4 vs correct 31.4
 == alias families: direction and eligible fractions
@@ -76,7 +79,7 @@ F-16 N 29  longer period 100.0 %
 12-F N 95  longer period 81.1 %
 16-F N 54  longer period 81.5 %
 28-F N 41  longer period 70.7 %
-excess over background (from Table 4): 300.5  as % of wrong 6.2  of U>=2 1.9
+excess over background (from Table 5): 300.5  as % of wrong 6.2  of U>=2 1.9
 F_LCDB<8 (N=10302): 12-F 29  F+12 10  16-F 10  F+16 2
 F_DR4 max in catalog: 20.0 c/d
 F_D=F_L-4: N 7  controls [np.int64(5), np.int64(6), np.int64(27), np.int64(38)]

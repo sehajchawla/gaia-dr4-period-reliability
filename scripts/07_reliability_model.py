@@ -41,6 +41,7 @@ u3 = (d.Unum == 3).values; print('U=3 subset AUC', round(roc_auc_score(y[u3], p[
 print(d.groupby('cls2').p_correct_oof.median().round(2).to_string())
 d.to_csv('data/reliability_oof.csv', index=False)
 clf.fit(X, y)
+print('boosting iterations of the five calibrated models (early stopping):', [c.estimator.n_iter_ for c in clf.calibrated_classifiers_])
 g['p_correct'] = clf.predict_proba(features(g))[:, 1]
 g[['number_mp', 'denomination', 'spin_period', 'p_correct']].to_csv('data/dr4_period_reliability.csv', index=False)
 print('All DR4: fraction with p>=0.8:', round((g.p_correct >= 0.8).mean(), 3), ' p<0.5:', round((g.p_correct < 0.5).mean(), 3))

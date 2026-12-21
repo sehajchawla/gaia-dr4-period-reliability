@@ -1,4 +1,4 @@
-"""Checks of the reliability score (added in response to comments on the draft).
+"""Checks of the reliability score.
 1. Comparison of classifiers on the same features and the same 10-fold cross-validation as 07:
    logistic regression, random forest, a small neural network and the gradient-boosted trees of 07.
 2. Training on U=3 only versus U>=2, evaluated on the U=3 objects.

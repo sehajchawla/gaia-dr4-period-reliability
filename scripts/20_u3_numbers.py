@@ -1,4 +1,4 @@
-"""Numbers for the U=3-centred version of the paper (draft v4), and checks of the reliability score.
+"""Numbers for the U=3 sample used in the main text, and checks of the reliability score.
 1. Median diameter of the samples.
 2. U=3 versions of the recommendations: unflagged wrong fraction; b/a > 0.85; DR4 periods > 50 h; slow rotators.
 3. Breakdown of the wrong U=3 periods (doubled, halved, aliases, near misses, unrelated).

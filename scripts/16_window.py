@@ -1,9 +1,7 @@
 """Spectral window W(f) = |sum exp(2 pi i f t_j) / N|^2 of the DR4 transit times, averaged over the
 first 300 asteroids of the downloaded epoch files (LCDB-matched objects)."""
 import pandas as pd, numpy as np, glob
-fs = sorted(glob.glob('data/epochs/ep_*.csv'))[:2]
-if fs: e = pd.concat([pd.read_csv(f, usecols=['source_id', 'transit_id', 'epoch_utc']) for f in fs]).drop_duplicates(['source_id', 'transit_id'])
-else: e = pd.read_csv('data/epochs_sample.csv', usecols=['source_id', 'transit_id', 'epoch_utc'])  # committed subset (03b_epoch_sample.py)
+e = pd.read_csv('data/epochs_sample.csv', usecols=['source_id', 'transit_id', 'epoch_utc'])  # committed subset of the paper's epochs (03b_epoch_sample.py)
 f = np.arange(0.05, 32, 0.005); W = np.zeros_like(f); n = 0
 for sid, d in list(e.groupby('source_id'))[:300]:
     t = d.epoch_utc.values; W += np.abs(np.exp(2j * np.pi * f[:, None] * t[None, :]).sum(1) / len(t)) ** 2; n += 1

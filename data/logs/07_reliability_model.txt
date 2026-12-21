@@ -18,6 +18,7 @@ cls2
 4             0.28
 gaia_alias    0.33
 other         0.35
+boosting iterations of the five calibrated models (early stopping): [125, 143, 151, 144, 139]
 All DR4: fraction with p>=0.8: 0.344  p<0.5: 0.427
 ba          0.143
 logP        0.098

@@ -15,7 +15,7 @@ P_ORB_D = {'tethys': 1.887802, 'dione': 2.736915, 'rhea': 4.518212, 'iapetus': 7
 P_REF = dict({k: 24 * v for k, v in P_ORB_D.items()}, phoebe=9.2735)       # Phoebe: Bauer et al. (2004)
 
 s = tap.sync("SELECT source_id, denomination, spin_period, phot_inversion_flags, ba_ratio, n_photometry_transits "
-             "FROM gaiadr4.sso_source WHERE number_mp = 0 AND spin_period IS NOT NULL AND type = 2")
+             "FROM gaiadr4.sso_source WHERE number_mp = 0 AND spin_period IS NOT NULL AND type = 2 ORDER BY source_id")
 s['name'] = s.denomination.str.strip().str.lower(); s['P'] = s.spin_period.abs()
 print(s[['denomination', 'P', 'phot_inversion_flags', 'ba_ratio', 'n_photometry_transits']].to_string(index=False))
 

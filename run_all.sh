@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Reproduce every number, table and figure of the paper.
-# Needs: Python >= 3.11 with requirements.txt, curl, network access to gea.esac.esa.int,
-# and the LCDB summary files from https://minplanobs.org in data/lcdb/ (see README).
+# Needs: Python (tested with 3.13) with requirements.txt, curl and network access to gea.esac.esa.int.
+# The parsed LCDB summary is committed; the raw LCDB file in data/lcdb/ is optional (see README).
 # Run from the repository root:  bash run_all.sh   (about 1-2 h, mostly the epoch download and the simulations)
 # The printed output of every script is saved in data/logs/<script>.txt; the numbers quoted in the paper are there.
 set -euo pipefail
@@ -15,10 +15,12 @@ par() { # run "script args" for I = 0..3 in parallel and fail if any of them fai
 # The committed data/dr4_spin.csv is the snapshot used in the paper. The cross-validation folds depend on its row
 # order, so it is not downloaded again if it exists (delete it to download a fresh copy, sorted by source_id).
 [ -f data/dr4_spin.csv ] && [ -f data/dr4_spin_ids.csv ] || py scripts/00_get_dr4_spin.py   # -> dr4_spin.csv, dr4_spin_ids.csv
-py scripts/01_parse_lcdb.py             # LCDB summary -> data/lcdb_summary.csv
+if [ -f data/lcdb/lc_summary_pub.txt ]; then py scripts/01_parse_lcdb.py   # LCDB summary -> data/lcdb_summary.csv
+else echo "== data/lcdb/ not found: using the committed data/lcdb_summary.csv (LCDB release of 1 October 2023)"; fi
 py scripts/02_crossmatch.py             # DR4 x LCDB -> data/xmatch.csv
-par scripts/03_get_epochs.py 4          # epoch photometry, 33 batches -> data/epochs/ (874 MB, not committed)
-py scripts/03b_epoch_sample.py          # committed subset of the epochs used by 10, 10b and 16
+# Epoch photometry (33 batches, 874 MB, not committed). The analysis uses only the committed subset data/epochs_sample.csv
+# (first two batches of the paper's download), so the download runs only if that file is missing.
+if [ ! -f data/epochs_sample.csv ]; then par scripts/03_get_epochs.py 4; py scripts/03b_epoch_sample.py; fi
 py scripts/05_alias_classes.py          # classification -> data/xmatch_classes.csv
 py scripts/07_reliability_model.py      # reliability score
 py scripts/08_robustness.py             # Tables 1 and 2 (amplitude)

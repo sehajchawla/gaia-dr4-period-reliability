@@ -30,7 +30,7 @@ for a in axs:
 axs[0].set_ylabel(r'$P_{\rm DR4}$ correct (%)'); axs[1].set_ylabel('Doubled / (correct + doubled) (%)')
 axs[0].legend(fontsize=7); fig.tight_layout(); fig.savefig(f'{FIG}/fig2_amplitude.png'); plt.close()
 
-# Fig 3: Gaia-spin aliases
+# fig3_aliases.png = Figure 5 of the paper: Gaia-spin aliases
 w = s[~s.cls.isin(['1', '2', '1/2'])]; FD = 48 / w.P; FL = 48 / w.PERIOD
 fig, axs = plt.subplots(1, 3, figsize=(9.6, 2.9))
 axs[0].scatter(FL, FD, s=2, color=INK2, alpha=0.4, lw=0)
@@ -54,7 +54,7 @@ axs[2].set_xlabel('Frequency (cycles d$^{-1}$)'); axs[2].set_ylabel('Mean spectr
 for a, l in zip(axs, 'abc'): a.text(0.02, 0.97, f'({l})', transform=a.transAxes, va='top', fontsize=9)
 fig.tight_layout(); fig.savefig(f'{FIG}/fig3_aliases.png'); plt.close()
 
-# Fig 4: failure modes vs period, and doubling vs DR4 b/a
+# fig4_period_shape.png = Figure 3 of the paper: failure modes vs period, and doubling vs DR4 b/a
 al = pd.read_csv('data/alias_members.csv'); a = s3.merge(al, on='number_mp', how='left', suffixes=('', '_m')); a['am'] = a.alias_m.fillna(False).astype(bool)
 pb = [2.4, 3, 4, 6, 8, 12, 24, 48, 200, 2000]; a['pb'] = pd.cut(a.PERIOD, pb)  # DR4 has no periods below 2.4 h
 g = a.groupby('pb', observed=True).agg(ok=('cls', lambda x: (x == '1').mean()), dbl=('cls', lambda x: (x == '2').mean()), ali=('am', 'mean'), n=('cls', 'size'))
@@ -73,7 +73,7 @@ axs[1].plot(xb, 100 * g2.dbl / (g2.ok + g2.dbl), '^-', color=PAL[2], ms=4, lw=1.
 axs[1].set_xlabel('DR4 b/a'); axs[1].set_ylabel('Fraction (%)'); axs[1].legend(fontsize=7)
 fig.tight_layout(); fig.savefig(f'{FIG}/fig4_period_shape.png'); plt.close()
 
-# Fig 5: reliability score, U=3 (solid) and U>=2 (dashed)
+# fig5_reliability.png = Figure 6 of the paper: reliability score, U=3 (solid) and U>=2 (dashed)
 o = pd.read_csv('data/reliability_oof.csv')
 fig, axs = plt.subplots(1, 2, figsize=(6.6, 2.7))
 axs[0].plot([0, 1], [0, 1], color=GRID, lw=1)

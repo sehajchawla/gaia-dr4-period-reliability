@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this code or the reliability scores, please cite the paper."
+title: "A reliability score for Gaia DR4 asteroid rotation periods: period doubling and scanning-law aliases"
+authors:
+  - family-names: Chawla
+    given-names: Sehaj Hitesh
+    orcid: "https://orcid.org/0009-0009-6806-8566"
+repository-code: "https://github.com/sehajchawla/gaia-dr4-period-reliability"
+type: software

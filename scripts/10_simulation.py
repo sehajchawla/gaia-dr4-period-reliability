@@ -37,10 +37,9 @@ def grid_search(t, y, a, w, Fmin, Fmax):
 
 def sample_sets(n=200, W=1, I=0):
     srng = np.random.default_rng(42)
-    fs = sorted(glob.glob('data/epochs/ep_*.csv'))
-    if fs: e = pd.read_csv(fs[0]).drop_duplicates(['source_id', 'transit_id'])
-    else:  # committed subset of the first two epoch batches (written by 03b_epoch_sample.py)
-        e = pd.read_csv('data/epochs_sample.csv'); e = e[e.batch == 0]
+    # committed subset of the first two epoch batches of the paper's download (03b_epoch_sample.py); a fresh download
+    # has a different row order and would select different asteroids
+    e = pd.read_csv('data/epochs_sample.csv'); e = e[e.batch == 0]
     e = e.dropna(subset=['epoch_utc', 'phase_angle'])
     ids = srng.choice(e.source_id.unique(), n, replace=False)
     for sid in ids[I::W]:

@@ -9,7 +9,7 @@ pct = lambda x: round(100 * float(x), 1)
 
 g0 = pd.read_csv('data/dr4_spin.csv')
 m = pd.read_csv('data/xmatch_classes.csv', low_memory=False)
-L = pd.read_csv('data/lcdb_summary.csv', low_memory=False)
+L = pd.read_csv('data/lcdb_summary.csv', low_memory=False); print('LCDB summary entries:', len(L))
 o = pd.read_csv('data/reliability_oof.csv'); o['y'] = (o.cls == '1').astype(int)
 v = pd.read_csv('data/dr4_period_vac.csv')
 al = pd.read_csv('data/alias_members.csv')
@@ -63,7 +63,7 @@ for n in (4, 18, 712, 1804, 50000):
     if len(r): r = r.iloc[0]; pr(n, r.NAME, 'P_LCDB', r.PERIOD, 'U', r.U, 'P_DR4', round(r.P, 4), 'R', round(r.R, 4), 'flags', r.phot_inversion_flags, 'b/a', round(r.ba_ratio, 3))
 
 pr('== Table 4 (examples of doubled and aliased periods)')
-T3 = [10, 154, 236, 569, 2760, 1031, 1741, 3830, 433, 453, 632, 939, 1497, 1804, 2304]
+T3 = [10, 154, 236, 569, 2760, 1031, 1741, 3830, 433, 453, 632, 939, 1497, 1804, 2304, 5186, 4954]
 t = m[m.number_mp.isin(T3)].merge(o[['number_mp', 'p_correct_oof']], on='number_mp', how='left')
 t = t.set_index('number_mp').loc[T3].reset_index()
 t['FD'] = (48 / t.P).round(3); t['FL'] = (48 / t.PERIOD).round(3)
@@ -84,7 +84,7 @@ fam = {'F-12': np.abs(FD - FL + 12) < .05, 'F-16': np.abs(FD - FL + 16) < .05, '
        '16-F': np.abs(FD + FL - 16) < .05, '28-F': np.abs(FD + FL - 28) < .05}
 for k, sel in fam.items():
     q = s[sel & wr]; pr(k, 'N', len(q), ' longer period', pct((q.P > q.PERIOD).mean()), '%')
-pr('excess over background (from Table 4):', round(len(mem) - (9.5 + 17.5 + 2.5 + 13.75 + 3.25), 1),
+pr('excess over background (from Table 5):', round(len(mem) - (9.5 + 17.5 + 2.5 + 13.75 + 3.25), 1),
    ' as % of wrong', pct((len(mem) - 46.5) / wr.sum()), ' of U>=2', pct((len(mem) - 46.5) / len(s)))
 lo = (FL < 8) & wr
 pr('F_LCDB<8 (N=%d): 12-F' % (FL < 8).sum(), (lo & fam['12-F']).sum(), ' F+12', (lo & (np.abs(FD - FL - 12) < .05)).sum(),
