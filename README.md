@@ -76,3 +76,9 @@ Values are rounded to five decimals; the isotonic calibration gives exactly 0 or
 ## Manuscript
 
 `paper/latex/main.tex` (AASTeX 6.3.1). Build with `latexmk -pdf main.tex` in `paper/latex/`.
+
+## License
+
+The code (`scripts/`, `run_all.sh`) is released under the MIT License (`LICENSE`). The derived data tables, figures and
+manuscript are released under CC BY 4.0 (`LICENSE-DATA`). The Gaia DR4 and LCDB values used to build them remain subject
+to the terms of their providers; please acknowledge Gaia DR4 and cite the LCDB when you use them.

@@ -7,3 +7,6 @@ authors:
     orcid: "https://orcid.org/0009-0009-6806-8566"
 repository-code: "https://github.com/sehajchawla/gaia-dr4-period-reliability"
 type: software
+license:
+  - MIT
+  - CC-BY-4.0

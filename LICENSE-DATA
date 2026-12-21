@@ -1,0 +1,17 @@
+Copyright (c) 2026 Sehaj Hitesh Chawla
+
+The derived data tables (data/), figures (figures/, paper/latex/figures/) and the
+manuscript (paper/latex/) in this repository are licensed under the Creative
+Commons Attribution 4.0 International License (CC BY 4.0).
+
+You are free to share and adapt this material for any purpose, provided that you
+give appropriate credit (cite the paper; see CITATION.cff), provide a link to the
+license, and indicate if changes were made.
+
+Full license text: https://creativecommons.org/licenses/by/4.0/legalcode
+Summary: https://creativecommons.org/licenses/by/4.0/
+
+Third-party inputs: the Gaia DR4 values (from the ESA Gaia archive) and the
+Asteroid Lightcurve Database (LCDB) values contained in or used to build these
+tables remain subject to the terms of their providers. Please also acknowledge
+Gaia DR4 and cite the LCDB (Warner et al. 2009) when you use them.
