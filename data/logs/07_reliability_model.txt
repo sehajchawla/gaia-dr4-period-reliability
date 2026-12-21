@@ -1,0 +1,36 @@
+N 15568 base rate 0.673 AUC 0.847 Brier 0.136
+p>=0.5: keeps 74.5% of sample, precision 82.7%
+p>=0.7: keeps 61.8% of sample, precision 87.1%
+p>=0.8: keeps 52.4% of sample, precision 88.9%
+p>=0.9: keeps 24.1% of sample, precision 92.4%
+flags==0: keeps 57.9%, precision 76.4%
+resid<0.08: keeps 89.7%, precision 70.3%
+flags0 & resid<0.08: keeps 57.9%, precision 76.4%
+U=3 subset AUC 0.899
+cls2
+1             0.87
+1/2           0.63
+1/3           0.52
+2             0.62
+2/3           0.65
+3             0.39
+3/2           0.59
+4             0.28
+gaia_alias    0.33
+other         0.35
+All DR4: fraction with p>=0.8: 0.344  p<0.5: 0.427
+ba          0.143
+logP        0.098
+pole_lat    0.059
+resid       0.042
+n_tr        0.020
+mag0        0.020
+ca_ba       0.006
+slope       0.006
+ca          0.003
+n_obs       0.003
+has2        0.001
+bit3        0.000
+bit4        0.000
+bit5        0.000
+bit6       -0.000

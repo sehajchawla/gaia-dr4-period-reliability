@@ -1,0 +1,5 @@
+model,AUC,AUC_U3,AP,Brier,logloss,precision_at_70,retained_at_70
+Logistic regression,0.837,0.884,0.892,0.143,0.45,0.863,0.613
+Random forest,0.843,0.896,0.891,0.137,0.436,0.867,0.624
+Neural network (MLP),0.845,0.892,0.897,0.137,0.435,0.866,0.63
+Gradient-boosted trees (adopted),0.847,0.899,0.897,0.136,0.433,0.871,0.618

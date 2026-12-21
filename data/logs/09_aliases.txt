@@ -1,0 +1,47 @@
+relations tested: 24
+           rel  k sign   n    bg  excess  p_local  p_global   sigma
+ F_D = F_L -12 -3    - 136  9.50  126.50   0.0000    0.0000 16.2293
+F_D = -F_L +12  3    +  95 17.50   77.50   0.0000    0.0000 10.2164
+F_D = -F_L +28  7    +  41  2.50   38.50   0.0000    0.0000  8.7868
+F_D = -F_L +16  4    +  54 13.75   40.25   0.0000    0.0000  6.3182
+ F_D = F_L -16 -4    -  29  3.25   25.75   0.0000    0.0000  6.2522
+ F_D = F_L +12  3    -  10  2.25    7.75   0.0016    0.0379  1.7756
+F_D = -F_L +24  6    +  12  5.25    6.75   0.0216    0.5182 -0.0456
+ F_D = F_L -28 -7    -   1  0.00    1.00   0.2000    1.0000    -inf
+ F_D = -F_L +8  2    +  15 12.75    2.25   0.3352    1.0000    -inf
+ F_D = F_L +16  4    -   2  1.25    0.75   0.4233    1.0000    -inf
+families with global sigma>3: 5
+deficits:          rel  k sign  n   bg  excess  p_local  p_global  sigma
+F_D = F_L -4 -1    -  7 19.0   -12.0      1.0       1.0   -inf
+unique objects in significant families 347 excess 308 of 4821 wrong periods; of all 15568
+                size      mean
+PERIOD                        
+(0.0, 2.4]        83  0.120482
+(2.4, 3.0]       640  0.107813
+(3.0, 4.0]      1495  0.101672
+(4.0, 6.0]      3048  0.025262
+(6.0, 8.0]      2148   0.00838
+(8.0, 12.0]     2239  0.004913
+(12.0, 24.0]    2423  0.002064
+(24.0, 2000.0]  3471  0.001441
+alias fraction 2.4-4 h: 0.104  4-6 h: 0.025  >8 h: 0.0026
+F-12 family U=3,3- all: 0.0133  2.4<=P<4 h: 0.068 711
+F-12 family U=2 (all 2 codes) all: 0.0073  2.4<=P<4 h: 0.06 1417
+flag bit 3 among alias members 0.69
+            size      mean
+AMAX                      
+(0.0, 0.1]   296   0.02027
+(0.1, 0.2]  1821  0.047227
+(0.2, 0.3]  2747  0.038224
+(0.3, 0.5]  4394  0.022531
+(0.5, 3.0]  4560  0.008114
+DR4 P of alias members: {'count': 347.0, 'mean': 146.72, 'std': 619.92, 'min': 2.41, '25%': 8.0, '50%': 16.76, '75%': 58.12, 'max': 6650.51}
+flags==0 among alias members 0.25 vs overall 0.58
+in-flight spin frequency 3.9974 c/d; counts within 0.05 c/d of the significant relations:
+  F_D =F_L -3x: n 136 (4 c/d) -> 136 (3.9974 c/d), background 8.00, sigma 16.7
+  F_D = -F_L +3x: n 95 (4 c/d) -> 92 (3.9974 c/d), background 17.75, sigma 9.8
+  F_D = -F_L +7x: n 41 (4 c/d) -> 41 (3.9974 c/d), background 2.25, sigma 8.9
+  F_D = -F_L +4x: n 54 (4 c/d) -> 51 (3.9974 c/d), background 12.50, sigma 6.3
+  F_D =F_L -4x: n 29 (4 c/d) -> 31 (3.9974 c/d), background 3.25, sigma 6.6
+  F_D =F_L +3x: n 10 (4 c/d) -> 9 (3.9974 c/d), background 2.25, sigma 1.3
+  F_D = -F_L +6x: n 12 (4 c/d) -> 12 (3.9974 c/d), background 5.25, sigma -0.0

@@ -1,0 +1,33 @@
+cls2
+1             67.34
+other         25.08
+gaia_alias     4.66
+2              1.39
+3/2            0.39
+1/2            0.31
+4              0.30
+2/3            0.24
+3              0.18
+1/3            0.13
+other N 4630 alias hits 725 expected by chance ~ 694
+alias
+alias F_D=F-3fG        126
+alias F_D=-F+3fG        91
+alias F_D=-F+4fG        47
+alias F_D=-F+7fG        39
+alias F_D=F-4fG         29
+alias F_D=/2 F+1fG      29
+alias F_D=-/2 F+3fG     25
+alias F_D=-/2 F+2fG     20
+alias F_D=-x2 F+2fG     18
+alias F_D=x2 F-1fG      18
+alias F_D=-x2 F+1fG     16
+alias F_D=-/2 F+1fG     15
+alias F_D=-F+1fG        15
+alias F_D=-x2 F+5fG     14
+alias F_D=-F+2fG        13
+alias F_D=-/2 F+4fG     12
+alias F_D=/2 F+2fG      11
+alias F_D=-x2 F+6fG     11
+alias F_D=-x2 F+3fG     10
+alias F_D=F+3fG         10

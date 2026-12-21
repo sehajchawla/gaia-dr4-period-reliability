@@ -1,0 +1,15 @@
+near 4 c/d: max W=0.131 at f=4.000
+near 8 c/d: max W=0.021 at f=8.005
+near 12 c/d: max W=0.162 at f=12.005
+near 16 c/d: max W=0.070 at f=16.005
+near 20 c/d: max W=0.007 at f=19.860
+near 24 c/d: max W=0.071 at f=23.990
+near 28 c/d: max W=0.103 at f=27.990
+near 32 c/d: max W=0.024 at f=31.995
+near 1: max W=0.033
+near 2: max W=0.020
+near 6: max W=0.010
+near 10: max W=0.016
+near 13.52: max W=0.024
+near 27.05: max W=0.034
+median W 0.0163  asteroids 300

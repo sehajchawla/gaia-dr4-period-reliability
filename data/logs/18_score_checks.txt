@@ -1,0 +1,60 @@
+== 1. classifier comparison (10-fold out-of-fold, N=15568, base rate 0.673; U=3: N=3696, base rate 0.758)
+                           model   AUC  AUC_U3    AP  Brier  logloss  precision_at_70  retained_at_70
+             Logistic regression 0.837   0.884 0.892  0.143    0.450            0.863           0.613
+                   Random forest 0.843   0.896 0.891  0.137    0.436            0.867           0.624
+            Neural network (MLP) 0.845   0.892 0.897  0.137    0.435            0.866           0.630
+Gradient-boosted trees (adopted) 0.847   0.899 0.897  0.136    0.433            0.871           0.618
+adopted model identical to 07: True
+== 2. training on U=3 only (10-fold within the 3696 U=3 objects) vs U>=2 model, evaluated on U=3
+trained on U=3 AUC 0.889  AP 0.949  Brier 0.101  precision at p>=0.7: 0.918 (retained 0.726)
+trained on U>=2 AUC 0.899  AP 0.956  Brier 0.099  precision at p>=0.7: 0.935 (retained 0.678)
+== 2b. paired bootstrap of AUC differences (1000 resamples of the objects, out-of-fold scores held fixed)
+ GBT-RF U>=2                                +0.0036 +- 0.0009  95% [+0.0017, +0.0054]
+ GBT-RF U=3                                 +0.0025 +- 0.0019  95% [-0.0011, +0.0061]
+ GBT-NN U>=2                                +0.0015 +- 0.0012  95% [-0.0007, +0.0038]
+ GBT-NN U=3                                 +0.0062 +- 0.0028  95% [+0.0009, +0.0116]
+ GBT-LR U>=2                                +0.0104 +- 0.0014  95% [+0.0076, +0.0132]
+ GBT-LR U=3                                 +0.0143 +- 0.0031  95% [+0.0082, +0.0203]
+ NN-RF U>=2                                 +0.0020 +- 0.0013  95% [-0.0005, +0.0045]
+ NN-RF U=3                                  -0.0037 +- 0.0030  95% [-0.0097, +0.0022]
+ GBT(U>=2 training)-GBT(U=3 training) U=3   +0.0092 +- 0.0026  95% [+0.0044, +0.0144]
+== 3. held-out test set (stratified 80/20 split; isotonic calibration by 5-fold CV inside the training part)
+held-out test set: N 3114  U=3 734
+test N 3114  AUC 0.852  AUC(U=3) 0.882  AP 0.901  Brier 0.134  precision at p>=0.7 0.871 retained 0.625
+== 4. thresholds (out-of-fold score of 07)
+sample    selection  retained  precision  recall  accuracy    F1  false_pos_rate
+  U>=2    flags = 0     0.579      0.764   0.657     0.633 0.707           0.418
+  U>=2 score >= 0.5     0.745      0.827   0.915     0.814 0.869           0.395
+  U>=2 score >= 0.6     0.689      0.849   0.869     0.808 0.859           0.319
+  U>=2 score >= 0.7     0.618      0.871   0.799     0.785 0.833           0.244
+  U>=2 score >= 0.8     0.524      0.889   0.692     0.734 0.778           0.178
+  U>=2 score >= 0.9     0.241      0.924   0.331     0.532 0.488           0.056
+   U=3    flags = 0     0.598      0.849   0.669     0.659 0.748           0.374
+   U=3 score >= 0.5     0.806      0.890   0.946     0.870 0.917           0.366
+   U=3 score >= 0.6     0.751      0.913   0.904     0.862 0.908           0.271
+   U=3 score >= 0.7     0.678      0.935   0.836     0.831 0.882           0.183
+   U=3 score >= 0.8     0.588      0.952   0.739     0.774 0.832           0.116
+   U=3 score >= 0.9     0.312      0.966   0.398     0.533 0.564           0.044
+== 5. period distribution
+N all 55488  score>=0.8 18913  LCDB U=3 >=2.4 h 3681
+ bin_h  DR4_all  DR4_score_weighted  DR4_score_ge_0.8  DR4_unlabeled_score_ge_0.8  LCDB_U3_P_ge_2.4
+ 2.4-3      2.7                 2.7               1.8                         2.1               6.9
+   3-4      6.2                 7.2               6.8                         6.4              12.4
+   4-6     15.9                20.2              25.1                        24.7              22.7
+  6-10     19.3                24.6              30.7                        30.0              27.4
+ 10-20     18.6                19.3              20.8                        20.5              19.0
+ 20-50     12.7                11.1               8.6                         9.3               7.0
+50-200     14.3                11.6               6.2                         7.0               2.9
+  >200     10.3                 3.3               0.0                         0.0               1.7
+objects without LCDB U>=2: N 39920  score>=0.8: 10759  median P all 13.25, score>=0.8 7.75 h
+score without period features: AUC 0.805 (U=3 0.866), precision at p>=0.7 0.845 retained 0.618
+N score(no P)>=0.8: 17334  of which > 200 h: 8.0%
+ bin_h  DR4_all  DR4_score_weighted  DR4_score_ge_0.8  DR4_unlabeled_score_ge_0.8  LCDB_U3_P_ge_2.4  DR4_noP_score_ge_0.8
+ 2.4-3      2.7                 2.7               1.8                         2.1               6.9                   1.2
+   3-4      6.2                 7.2               6.8                         6.4              12.4                   5.6
+   4-6     15.9                20.2              25.1                        24.7              22.7                  20.6
+  6-10     19.3                24.6              30.7                        30.0              27.4                  25.4
+ 10-20     18.6                19.3              20.8                        20.5              19.0                  17.8
+ 20-50     12.7                11.1               8.6                         9.3               7.0                  10.0
+50-200     14.3                11.6               6.2                         7.0               2.9                  11.5
+  >200     10.3                 3.3               0.0                         0.0               1.7                   8.0

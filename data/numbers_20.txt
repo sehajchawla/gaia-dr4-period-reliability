@@ -1,0 +1,125 @@
+== 1. median LCDB diameter: U>=2 5.9 km (N=15568 with D), U=3 9.9 km (N=3696)
+== 2. recommendations, U=3 (U>=2 in brackets)
+ U=3: unflagged N 2210, wrong 15.1% (334)
+ U=3: b/a>0.85 N 440, correct 47.0%, doubled 5.0%; doubled with b/a>0.85: 61.1%
+ U=3: DR4 P>50 h N 320, correct 35.0%, LCDB P<50 h 49.4% (158)
+ U=3: LCDB 20-50 h N 259, DR4 correct 79.9%
+ U=3: LCDB 50-200 h N 108, DR4 correct 75.9%
+ U=3: LCDB 200-100000.0 h N 64, DR4 correct 45.3%
+ U>=2: unflagged N 9019, wrong 23.6% (2128)
+ U>=2: b/a>0.85 N 1365, correct 33.2%, doubled 2.9%; doubled with b/a>0.85: 18.5%
+ U>=2: DR4 P>50 h N 2769, correct 39.2%, LCDB P<50 h 33.9% (938)
+ U>=2: LCDB 20-50 h N 1808, DR4 correct 56.0%
+ U>=2: LCDB 50-200 h N 1517, DR4 correct 56.4%
+ U>=2: LCDB 200-100000.0 h N 620, DR4 correct 36.8%
+== 3. wrong U=3 periods
+ U=3: exclusive counts: wrong 893 = doubled/halved 43 + alias 117 + simple 39 + near 131 + unrelated 563 (check 893)
+ U=3: N 3696; wrong 24.2%; doubled 1.0% halved 0.2%; alias families 3.2% (117); other simple ratios 1.1%; within 10% 3.5%; unrelated 15.2%; of unrelated >50 h 25.0%, >200 h 10.7%
+ U>=2: exclusive counts: wrong 5085 = doubled/halved 264 + alias 347 + simple 179 + near 797 + unrelated 3498 (check 5085)
+ U>=2: N 15568; wrong 32.7%; doubled 1.4% halved 0.3%; alias families 2.2% (347); other simple ratios 1.1%; within 10% 5.1%; unrelated 22.5%; of unrelated >50 h 35.6%, >200 h 17.6%
+== 4. alias families by quality code
+ F_D=F_L-12: U>=2 136, U=3 49
+ F_D=12-F_L: U>=2 95, U=3 26
+ F_D=28-F_L: U>=2 41, U=3 17
+ F_D=16-F_L: U>=2 54, U=3 14
+ F_D=F_L-16: U>=2 29, U=3 13
+ U=3: alias fraction for 2.4<P<4 h: 11.4% of 711; 4-6 h 2.6%; >8 h 0.1%
+ U>=2: alias fraction for 2.4<P<4 h: 10.4% of 2128; 4-6 h 2.5%; >8 h 0.3%
+ U=3 2.4-3.5 h: N 488, correct 43.4%, alias 11.7%, alias share of wrong 20.7%
+ U=3 2.4-4 h: N 711, correct 46.8%, alias 11.4%, alias share of wrong 21.4%
+ U>=2 2.4-4 h: N 2128, correct 47.1%, alias 10.4%, alias share of wrong 19.6%
+== 5. bootstrap uncertainty of the AUC (1000 resamples)
+ adopted model: AUC 0.847 +- 0.004; U=3 0.899 +- 0.006
+== 6. average precision
+ U>=2: AP(correct) 0.897 (baseline 0.673); AP(wrong) 0.777 (baseline 0.327)
+ U=3: AP(correct) 0.956 (baseline 0.758); AP(wrong) 0.794 (baseline 0.242)
+== 7. calibration by score bin
+    bin    N  mean_score  obs_Uge2  N_U3  mean_score_U3  obs_U3
+0.0-0.2 1812       0.089     0.091   302          0.092   0.073
+0.2-0.4 1475       0.296     0.279   278          0.304   0.227
+0.4-0.5  683       0.451     0.464   138          0.451   0.486
+0.5-0.6  864       0.552     0.552   202          0.554   0.579
+0.6-0.7 1117       0.653     0.662   271          0.652   0.708
+0.7-0.8 1463       0.754     0.768   330          0.757   0.821
+0.8-0.9 4395       0.861     0.859  1020          0.862   0.936
+0.9-1.0 3759       0.926     0.924  1155          0.930   0.966
+ U=3: mean score 0.721, observed 0.758
+== 8. selection function (U=3, out-of-fold score)
+    pb    N  correct  correct_and_ge08
+ 2.4-3  254     35.4              17.3
+   3-4  457     53.2              37.6
+   4-6  834     80.1              64.5
+  6-10 1007     87.5              70.8
+ 10-20  698     86.4              66.9
+ 20-50  259     79.9              41.7
+50-200  108     75.9              25.9
+  >200   64     45.3               1.6
+== 9. high-score selection with out-of-fold scores for labeled objects
+ score>=0.8: final model 19083 (34.4%), with out-of-fold scores for labeled 18913 (34.1%); labeled 8154 (final-model 8324), unlabeled 10759 of 39920 (27.0%)
+ precision of labeled with oof>=0.8: 88.9%; U=3 95.2%
+ mean score: all (final model) 0.539, sum 29914; with oof for labeled 0.539, sum 29913; unlabeled 0.487
+ bin_h  DR4_all  DR4_score_ge_0.8  DR4_unlabeled_score_ge_0.8  LCDB_U3_P_ge_2.4
+ 2.4-3      2.7               1.8                         2.1               6.9
+   3-4      6.2               6.8                         6.4              12.4
+   4-6     15.9              25.1                        24.7              22.7
+  6-10     19.3              30.7                        30.0              27.4
+ 10-20     18.6              20.8                        20.5              19.0
+ 20-50     12.7               8.6                         9.3               7.0
+50-200     14.3               6.2                         7.0               2.9
+  >200     10.3               0.0                         0.0               1.7
+== 10. DR4 periods above 200 h
+ U>=2: N 1043, correct 21.8%, oof score >= 0.8: 3, >= 0.5: 159
+ U=3: N 122, correct 23.8%, oof score >= 0.8: 1, >= 0.5: 13
+ score without period >= 0.7: retained 61.8%, precision 84.5%; U=3 precision 92.9%
+ score without period >= 0.8: retained 46.9%, precision 87.0%; U=3 precision 94.8%
+ without period: labeled DR4 > 200 h with score >= 0.8: 299 of 1043, of which correct 43.5%; not selected: correct 13.0%
+== 11. permutation importance on the held-out 20%
+ba          0.130
+logP        0.092
+pole_lat    0.048
+resid       0.034
+mag0        0.018
+n_tr        0.014
+ca_ba       0.002
+slope       0.002
+n_obs       0.001
+has2        0.000
+bit6        0.000
+bit5        0.000
+bit3       -0.000
+bit4       -0.000
+ca         -0.001
+== 12. shape, amplitude and flags for U=3
+               N  correct  dshare
+ba_ratio                         
+(0.0, 0.5]   443     84.0     0.5
+(0.5, 0.6]   602     87.4     0.2
+(0.6, 0.7]   780     85.0     0.2
+(0.7, 0.8]   981     75.3     0.5
+(0.8, 0.85]  450     65.8     2.0
+(0.85, 0.9]  343     47.8     8.4
+(0.9, 1.0]    97     44.3    14.0
+ U=3 alias fraction for A 0.1-0.2: 5.1% of 415
+ U=3 alias fraction for A 0.5-9: 0.9% of 1327
+ aliased U=3: unflagged 22.2%, bit 3 74.4%; whole U=3 unflagged 59.8%
+ U=3 doubled N 36: unflagged 58.3% vs correct 66.9%; median b/a 0.86 vs 0.68; median residual 0.038 vs 0.041
+ U=3 A<0.2: median residual doubled 0.036 (N 16) vs correct 0.034
+== 13. Table of the period distribution and the selection function (U=3, N=3696)
+ bin_h  LCDB_pct  DR4_pct  DR4_score_ge_0.8_pct    N  correct  correct_hi
+  <2.4       0.4      0.0                   0.0   15      0.0         0.0
+ 2.4-3       6.9      2.9                   2.1  254     35.4        17.3
+   3-4      12.4      8.2                   8.5  457     53.2        37.6
+   4-6      22.6     20.9                  25.6  834     80.1        64.5
+  6-10      27.2     27.8                  34.5 1007     87.5        70.8
+ 10-20      18.9     21.9                  22.6  698     86.4        66.9
+ 20-50       7.0      9.6                   5.4  259     79.9        41.7
+50-200       2.9      5.4                   1.4  108     75.9        25.9
+  >200       1.7      3.3                   0.0   64     45.3         1.6
+ N with score >= 0.8: 2175
+== 14. further checks for v4
+ rows with |P| > 9000 h that have an LCDB period: 4 (U=3: 2); U=3 correct with them included: 75.8% vs 75.8%
+ U=3 A<=0.2: doubled 16, unflagged doubled 50.0% vs correct 69.4%
+ U=3 correct without P_LCDB < 2.4 h: 2803 of 3681 = 76.15%
+ U=3 A in (0, 0.1]: N 46, mean score 0.28, correct 19.6%
+ U=3 A in (0.1, 0.15]: N 151, mean score 0.42, correct 34.4%
+ U=3 A in (0.3, 9]: N 2530, mean score 0.79, correct 84.5%

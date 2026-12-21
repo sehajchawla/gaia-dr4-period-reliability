@@ -1,0 +1,16 @@
+Eric: (4954) Eric: LCDB period 12.056 h: variance explained by two harmonics 0.85
+Eric: DR4 period 12.056 h (correct): variance explained by two harmonics 0.85
+Eric: random periods: median variance explained 0.07, 90th percentile 0.15
+Eric: transits 77, P_ref 12.056 -> fold 12.05882 h (+0.023%), P_DR4 12.0558 -> fold 12.0588 h (+0.025%), light time 12.7-29.2 min
+Hygiea: (10) Hygiea: LCDB period 13.828 h: variance explained by two harmonics 0.83
+Hygiea: DR4 period 27.659 h (doubled): variance explained by two harmonics 0.80
+Hygiea: random periods: median variance explained 0.21, 90th percentile 0.34
+Hygiea: transits 50, P_ref 13.828 -> fold 13.82178 h (-0.045%), P_DR4 27.6586 -> fold 27.6435 h (-0.055%), light time 22.5-34.0 min
+Donalu: (5186) Donalu: LCDB period 3.153 h: variance explained by two harmonics 0.80
+Donalu: DR4 period 14.772 h (alias $F_{\rm LCDB}-12$ d$^{-1}$): variance explained by two harmonics 0.51
+Donalu: random periods: median variance explained 0.14, 90th percentile 0.28
+Donalu: transits 69, P_ref 3.153 -> fold 3.15413 h (+0.036%), P_DR4 14.7720 -> fold 14.7627 h (-0.063%), light time 15.2-27.2 min
+Rhea: Rhea: orbital period 108.44 h: variance explained by two harmonics 0.98
+Rhea: DR4 period 216.77 h (doubled): variance explained by two harmonics 0.98
+Rhea: random periods: median variance explained 0.10, 90th percentile 0.17
+Rhea: transits 78, P_ref 108.437088 -> fold 108.46853 h (+0.029%), P_DR4 216.7679 -> fold 216.9367 h (+0.078%), light time 76.8-89.3 min
