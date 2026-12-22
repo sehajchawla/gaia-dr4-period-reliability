@@ -1,6 +1,7 @@
-\documentclass[twocolumn]{aastex631}
+\documentclass[twocolumn,twocolappendix]{aastex631}
 \usepackage[T1]{fontenc}
 \usepackage{amsmath}
+\usepackage{needspace}
 
 \newcommand{\Pdr}{P_{\rm DR4}}
 \newcommand{\Pl}{P_{\rm LCDB}}
@@ -12,6 +13,7 @@
 \shorttitle{Reliability of Gaia DR4 asteroid rotation periods}
 \shortauthors{Chawla}
 
+\setlength{\tabcolsep}{3pt}
 \begin{document}
 
 \title{A reliability score for Gaia DR4 asteroid rotation periods: period doubling and scanning-law aliases}
@@ -27,6 +29,7 @@ Gaia Data Release 4 (DR4) gives rotation periods for about 55,500 asteroids from
 
 \keywords{Asteroids (72) --- Asteroid rotation (2211) --- Light curves (918) --- Astronomy data analysis (1858) --- Catalogs (205)}
 
+\needspace{8\baselineskip}
 \section{Introduction}\label{sec:intro}
 
 Until recently, asteroid rotation periods came almost entirely from dense lightcurves observed from the ground. These are compiled in the Asteroid Lightcurve Database \citep[LCDB;][]{Warner2009}, which now has periods for more than 30,000 objects, obtained by dedicated observers and, increasingly, by wide-field surveys. The periods are used to study the spin barrier \citep{PravecHarris2000} and the Yarkovsky and YORP effects \citep{Bottke2006}, and they are needed for the interpretation of thermal and spectroscopic data.
@@ -39,22 +42,26 @@ The DR4 table gives quality flags, but no probability that a period is correct. 
 
 Unless stated otherwise, the statistics in the main text refer to asteroids with LCDB periods of quality $U=3$ (3696 objects, with a median LCDB diameter of 10\,km), which are almost all from classical dense lightcurves. LCDB periods of quality $U=2$ are often wrong themselves. We use them only where the larger sample is needed, to train the classifier and to detect the aliases, and discuss them in Appendix~\ref{app:u2}. We also use a few planetary satellites and large asteroids (Appendix~\ref{app:bench}). They are not typical of the population, but they are bright and their periods are known with certainty, so when DR4 doubles their period the cause must lie in the model and not in the noise.
 
+\needspace{8\baselineskip}
 \section{Data and methods}\label{sec:data}
 
+\needspace{5\baselineskip}
 \subsection{Gaia DR4 rotation solutions and how the periods are derived}\label{sec:dr4}
 
 All DR4 periods in this paper are the published values of \code{spin_period}; we did not refit the DR4 photometry. Gaia does not target asteroids. It scans the whole sky continuously, and an asteroid is observed serendipitously whenever it happens to cross one of the two fields of view. Such a crossing of the focal plane is called a transit; it gives up to nine CCD measurements in the astrometric field within less than a minute, which are combined into one magnitude. The photometry of each asteroid is therefore sparse: a few tens of transits, spread irregularly over the 66 months of the mission. The median number of transits per object is 42.
 
 The DR4 inversion \citep{Cellino2026} fits a triaxial ellipsoid with a Lommel--Seeliger scattering law and a linear phase function to the $G$-band photometry of objects with at least 25 accepted transits. It has seven free parameters: the period, the two coordinates of the pole, the axial ratios $b/a$ and $c/a$, the slope of the phase function and the rotational phase at the first observation. A genetic algorithm searches all seven together for the minimum of the weighted root-mean-square difference (with weights equal to the inverse magnitude errors) between observed and computed magnitudes. Because a single genetic run can be trapped in a secondary minimum, the algorithm is run 30 times for each object, and the published solution is the one with the smallest residual. Solutions with a phase slope outside 0.02--0.06\,mag\,deg$^{-1}$ or a period shorter than 2.4\,h were rejected, as were objects with two or more equivalent periods, so DR4 contains no faster rotators and cannot be used to study the spin barrier near 2.2\,h \citep{PravecHarris2000}. Besides the period, the table gives the pole (and a second pole with equal residual, when there is one), $b/a$, $c/a$, the phase slope, the magnitude extrapolated to zero phase angle (\code{extrapolated_mag}), the residual of the fit (\code{phot_inv_sol_residuals}), and a flag word (\code{phot_inversion_flags}). Bit 3 of the flag word is set when the residual exceeds 0.05\,mag, bit 4 when the period is shorter than 3\,h or longer than 500\,h, bit 5 when $b/a>0.90$ and bit 6 when $b/a<0.30$. \citet{Cellino2026} describe bits 3 and 4 as caveats on the residual and on very fast or slow rotation, and bits 5 and 6 as generic information on the model shape; none of them causes rejection.
 
-We downloaded from the Gaia archive\footnote{\url{https://gea.esac.esa.int/archive/}} all 55,539 rows of the table \code{gaiadr4.sso_source} with a non-empty \code{spin_period}.\footnote{The query, with the 24 columns we used, is in the script \code{00_get_dr4_spin.py} of the repository (see Data availability). We excluded 22 rows with periods above 9000\,h (four of them exactly 9999\,h; the longest remaining period is 8964\,h), of which four have LCDB periods (two with $U=3$), so that including them would change the success rates by less than 0.1\%, and 29 rows of objects without a number: 17 planetary satellites, three comets and nine unnumbered minor bodies.} After removing these 51 rows, 55,488 asteroids remain; \citet{Cellino2026} quote 55,510 asteroid solutions, which is our number plus the 22 rows with periods above 9000\,h. The sign of the period gives the sense of rotation; we write $\Pdr$ for its absolute value. For the tests in Section~\ref{sec:aliases} and the appendices we also retrieved the epoch photometry of the 16,242 LCDB objects, of Phoebe and of the satellites from the table \code{gaiadr4.sso_observation}. It has one row per CCD; since the magnitude is the same for all CCDs of a transit, we kept one row per transit.
+We downloaded from the Gaia archive (\url{https://gea.esac.esa.int/archive/}) all 55,539 rows of the table \code{gaiadr4.sso_source} with a non-empty \code{spin_period}. The query, with the 24 columns we used, is in the script \code{00_get_dr4_spin.py} of the repository (see Data availability). We excluded 22 rows with periods above 9000\,h (four of them exactly 9999\,h; the longest remaining period is 8964\,h), of which four have LCDB periods (two with $U=3$), so that including them would change the success rates by less than 0.1\%, and 29 rows of objects without a number: 17 planetary satellites, three comets and nine unnumbered minor bodies. After removing these 51 rows, 55,488 asteroids remain; \citet{Cellino2026} quote 55,510 asteroid solutions, which is our number plus the 22 rows with periods above 9000\,h. The sign of the period gives the sense of rotation; we write $\Pdr$ for its absolute value. For the tests in Section~\ref{sec:aliases} and the appendices we also retrieved the epoch photometry of the 16,242 LCDB objects, of Phoebe and of the satellites from the table \code{gaiadr4.sso_observation}. It has one row per CCD; since the magnitude is the same for all CCDs of a transit, we kept one row per transit.
 
+\needspace{5\baselineskip}
 \subsection{Reference periods}\label{sec:ref}
 
-As reference we used the summary table of the LCDB\footnote{\url{https://minplanobs.org/MPInfo/php/lcdb.php}} (version from 1 October 2023), which has 36,259 entries.\footnote{\citet{Cellino2026}, who used LCDB version 4.0, report 15,980 and 3700 objects in the two classes defined here.} Matching by asteroid number gave 16,242 objects in common with DR4. Of these, 3696 have a quality code $U=3$ or $3-$, which means an unambiguous period; we write $U=3$ for this sample. Another 11,872 have $U=2$, $2+$ or $2-$, which means that the period may be wrong by about 30\% or, if the number of extrema is ambiguous, by an integer ratio; we write $U\ge2$ for the combined sample of 15,568 objects. Of the 3696 $U=3$ periods, 3534 come from classical dense lightcurves, whereas more than three quarters of the $U=2$ periods come from wide-field surveys (Appendix~\ref{app:u2}). We also took the maximum lightcurve amplitude $A_{\max}$, the diameter and the albedo from the LCDB; the amplitude is missing for one $U=3$ object.
+As reference we used the summary table of the LCDB (\url{https://minplanobs.org/MPInfo/php/lcdb.php}; version from 1 October 2023), which has 36,259 entries (\citealt{Cellino2026}, who used LCDB version 4.0, report 15,980 and 3700 objects in the two classes defined below). Matching by asteroid number gave 16,242 objects in common with DR4. Of these, 3696 have a quality code $U=3$ or $3-$, which means an unambiguous period; we write $U=3$ for this sample. Another 11,872 have $U=2$, $2+$ or $2-$, which means that the period may be wrong by about 30\% or, if the number of extrema is ambiguous, by an integer ratio; we write $U\ge2$ for the combined sample of 15,568 objects. Of the 3696 $U=3$ periods, 3534 come from classical dense lightcurves, whereas more than three quarters of the $U=2$ periods come from wide-field surveys (Appendix~\ref{app:u2}). We also took the maximum lightcurve amplitude $A_{\max}$, the diameter and the albedo from the LCDB; the amplitude is missing for one $U=3$ object.
 
 Even periods with $U=3$ are occasionally wrong. \citet{DurechHanus2023} list 20 asteroids with $U=3$ whose DR3 period differs by more than 10\% from the LCDB, and conclude that only five of the DR3 periods are wrong. Periods with $U=2$ can be half or twice the true value, especially at low amplitudes, where ground-based lightcurves are often ambiguous \citep{Harris2014}, and they can be shifted by the daily alias of observations from a single site. We did not compare the DR4 periods with the shape models in DAMIT or with the survey-based periods of \citet{DurechHanus2026}.
 
+\needspace{5\baselineskip}
 \subsection{Classification of the differences}
 
 For each object we computed $R=\Pdr/\Pl$. Following \citet{Cellino2026}, we call a DR4 period correct when $|R-1|\le0.02$. We call it doubled when $|R/2-1|\le0.02$ and halved when $|2R-1|\le0.02$. Changing the tolerance to 1\% or 3\% does not change our conclusions (Table~\ref{tab:robust}). ``Correct'' therefore means agreement with the LCDB, which is itself occasionally wrong (Section~\ref{sec:ref} and Appendix~\ref{app:u2}). As a measure of doubling we use $f_2$, the number of doubled periods divided by the number of correct plus doubled ones. Both groups recover the periodicity of the brightness variation, and $f_2$ is the fraction of them for which the number of maxima per rotation is wrong. We call the 15,568 objects with $U\ge2$ the labeled objects.
@@ -63,18 +70,22 @@ The period resolution of the data is of the order of $P^2/T$, where $T$ is the 6
 
 To look for aliases we used the lightcurve frequency $F=2/P$ (twice the rotation frequency), in cycles per day; $F=48/P$ for $P$ in hours. For an elongated body, $F$ is the frequency of the dominant second harmonic of the rotation, and this is the frequency that a sampling alias would shift. We compared the sums and differences $\Fdr\pm\Fl$ with multiples of 4\perday, the nominal spin frequency of Gaia (period 6\,h). The in-flight value is 3.997\perday\ \citep{Gaia2016}; using it changes the alias-family counts of Section~\ref{sec:aliases} by at most three.
 
+\needspace{5\baselineskip}
 \subsection{Reliability score}\label{sec:method_score}
 
 The score is the probability that a DR4 period agrees with the LCDB period within 2\%, which we use as a proxy for being correct. Its training labels are the 15,568 objects with $U\ge2$; a model trained on $U=3$ alone performs slightly worse (Section~\ref{sec:perf}) and has a quarter of the data. We used nested cross-validation, in which every labeled object is tested exactly once by a model that has not seen it. In each of ten stratified folds, 10\% of the objects form the test set. Of the remaining 90\%, the classifier is fitted on four fifths (72\% of the total) and its output is calibrated with isotonic regression on the remaining fifth (18\%); this inner split is rotated through all five fifths and the five calibrated models are averaged. The inner loop serves only for calibration, not for tuning. As a check we also made a single stratified 80/20 split into training and test sets. The final model was fitted to all labeled objects and applied to the whole catalog. We call its output the reliability score $p$. Because the final model has seen the labeled objects, for them we also publish the out-of-fold score, the score given by the cross-validation model in whose test fold the object lay, and we use it for all statistics of the labeled objects in this paper.
 
 As input we used only quantities from the DR4 table: $\log\Pdr$, $b/a$, $c/a$, the ratio $(c/a)/(b/a)$, the residual, the numbers of transits and of observations, the extrapolated magnitude, the phase slope, the pole latitude, the presence of a second pole solution, and the flag bits 3--6. The classifier is a gradient-boosted decision-tree model (\code{HistGradientBoostingClassifier} from scikit-learn version 1.10; \citealt{Pedregosa2011}) with at most 300 iterations, a learning rate of 0.05, at most 15 leaves per tree and an L2 regularization of 1.0. For training sets of more than 10,000 objects, scikit-learn by default holds out 10\% of the set and stops after ten iterations without improvement. This applies to the cross-validation and to the final model, whose five fits stopped after 125--151 iterations; the smaller training sets of the 80/20 check and of the model trained on $U=3$ alone ran all 300 iterations. Decision trees need no rescaling of the inputs and capture interactions between them. We compared this classifier with logistic regression, a random forest and a small neural network on the same inputs, folds and calibration (Section~\ref{sec:perf}). We used fixed hyperparameters for all four classifiers and did not search over them.
 
+\needspace{5\baselineskip}
 \subsection{Period searches of our own}\label{sec:periods}
 
 We made period searches of our own in three places; none of them is used to classify the DR4 periods. For the planetary satellites and Phoebe (Appendix~\ref{app:bench}) we computed Lomb--Scargle periodograms \citep{Scargle1982, VanderPlas2018} of the DR4 epoch photometry, one point per transit, after subtracting a linear function of the phase angle. We used the single-term model with a floating mean and the standard normalization of \code{astropy}, on a grid of 200,000 evenly spaced frequencies between those corresponding to 4 and 0.3 times the reference period. For the example lightcurves of Section~\ref{sec:doubling} we fitted two-harmonic Fourier series. The injection tests of Appendix~\ref{app:sim} use a least-squares fit of a single sinusoid.
 
+\needspace{8\baselineskip}
 \section{How often are the DR4 periods correct?}\label{sec:success}
 
+\needspace{5\baselineskip}
 \subsection{Overall agreement}
 
 With the same criterion as \citet{Cellino2026}, 75.8\% of the DR4 periods of $U=3$ asteroids are correct, the same as their 76\%; without the 15 objects with LCDB periods shorter than 2.4\,h, which DR4 cannot reproduce, it is 76.1\%. Doubled periods make up 1.0\% of the sample and halved periods 0.2\%. Halved periods are rare, as expected for ellipsoid models, which do not produce false half-period solutions \citep{DurechHanus2023}. The distribution of $R$ (Figure~\ref{fig:ratio}) has a narrow peak at $R=1$, a secondary peak at $R=2$, and a broad floor of unrelated values. For all objects with $U\ge2$ the fraction of correct periods is only 67.3\% (Table~\ref{tab:robust}); this lower value is due in part to errors of the $U=2$ reference periods (Appendix~\ref{app:u2}).
@@ -100,9 +111,27 @@ $U\ge2$ ($N=15{,}568$) & 1\% & 64.8\% & 1.12\% & 0.24\% \\
 \tablecomments{The tolerance is the maximum relative difference from a ratio of 1, 2 or 1/2.}
 \end{deluxetable}
 
+\needspace{5\baselineskip}
 \subsection{Dependence on amplitude, shape and period}\label{sec:dependence}
 
 The fraction of correct periods increases with the lightcurve amplitude (Figure~\ref{fig:amp}, left, and Table~\ref{tab:amp}). It is 18\% for amplitudes between 0.05 and 0.1\,mag, 34\% between 0.1 and 0.15\,mag, 66\% between 0.2 and 0.3\,mag, and 88\% above 0.5\,mag. The axial ratio $b/a$ of the DR4 model shows the same behavior: between 84 and 87\% of the periods are correct for $b/a<0.7$, but only 48\% for $0.85<b/a<0.9$ and 44\% for $b/a>0.9$ (Figure~\ref{fig:pershape}, right). In the whole catalog there are 7447 DR4 solutions (13\%) with $b/a>0.85$.
+
+\begin{deluxetable}{lrcrcrcrc}
+\tabletypesize{\footnotesize}
+\tablecaption{Correct and doubled periods as a function of LCDB amplitude.\label{tab:amp}}
+\tablehead{\colhead{$A_{\max}$} & \multicolumn{4}{c}{$U=3$} & \multicolumn{4}{c}{$U\ge2$} \\
+\colhead{(mag)} & \colhead{$N$} & \colhead{Correct} & \colhead{$k$} & \colhead{$f_2$} & \colhead{$N$} & \colhead{Correct} & \colhead{$k$} & \colhead{$f_2$}}
+\startdata
+$<0.05$ & 1 & \nodata & 0 & \nodata & 43 & 12\% & 1 & 17\% \\
+0.05--0.10 & 45 & 18\% & 1 & 11\% & 253 & 23\% & 7 & 11\% \\
+0.10--0.15 & 151 & 34\% & 5 & 8.8\% & 650 & 34\% & 20 & 8.3\% \\
+0.15--0.20 & 264 & 51\% & 10 & 6.9\% & 1171 & 44\% & 25 & 4.7\% \\
+0.20--0.30 & 704 & 66\% & 13 & 2.7\% & 2747 & 59\% & 59 & 3.5\% \\
+0.30--0.50 & 1203 & 81\% & 4 & 0.4\% & 4394 & 72\% & 50 & 1.6\% \\
+$>0.50$ & 1327 & 88\% & 3 & 0.3\% & 4560 & 79\% & 46 & 1.3\% \\
+\enddata
+\tablecomments{The amplitude bins include their upper limits. $N$ is the number of objects and $k$ the number of doubled periods. $f_2$ is the number of doubled solutions divided by the number of correct plus doubled solutions. Values of $f_2$ based on fewer than ten doubled periods ($k<10$) are uncertain by a factor of two or more. For $U\ge2$ the table includes 14 doubled periods with $\Pl<2.4$\,h, which DR4 cannot find at the true period and which are excluded in the text; there are none for $U=3$. Eight doubled $U\ge2$ objects have no amplitude.}
+\end{deluxetable}
 
 The success rate also depends on the period (Figure~\ref{fig:pershape}, left). Fast rotators fail most often: for $2.4<\Pl<4$\,h only 47\% of the DR4 periods are correct, and a fifth of the wrong ones are aliases of the Gaia spin period (Section~\ref{sec:aliases}). Real slow rotators, by contrast, are mostly recovered: for LCDB periods of 20--50\,h and 50--200\,h, DR4 is correct for 80\% and 76\% of the objects, although only for 45\% of the 64 objects with LCDB periods above 200\,h. The more common problem at long periods is the opposite one. Of the 320 DR4 periods longer than 50\,h, only 35\% are correct, and almost half (158) belong to asteroids with LCDB periods shorter than 50\,h. Ground-based samples are biased against slow rotators and low amplitudes \citep{Marciniak2015}, so the 25\% of the whole DR4 catalog with periods longer than 50\,h (against 4.7\% of the $U=3$ LCDB periods) cannot be validated directly with the LCDB.
 
@@ -122,21 +151,7 @@ Table~\ref{tab:wrong} breaks down the wrong DR4 periods. Doubled and halved peri
 \label{fig:pershape}
 \end{figure*}
 
-\begin{deluxetable*}{lrcrcrcrc}
-\tablecaption{Correct and doubled periods as a function of LCDB amplitude.\label{tab:amp}}
-\tablehead{\colhead{$A_{\max}$} & \multicolumn{4}{c}{$U=3$} & \multicolumn{4}{c}{$U\ge2$} \\
-\colhead{(mag)} & \colhead{$N$} & \colhead{Correct} & \colhead{$k$} & \colhead{$f_2$} & \colhead{$N$} & \colhead{Correct} & \colhead{$k$} & \colhead{$f_2$}}
-\startdata
-$<0.05$ & 1 & \nodata & 0 & \nodata & 43 & 12\% & 1 & 17\% \\
-0.05--0.10 & 45 & 18\% & 1 & 11\% & 253 & 23\% & 7 & 11\% \\
-0.10--0.15 & 151 & 34\% & 5 & 8.8\% & 650 & 34\% & 20 & 8.3\% \\
-0.15--0.20 & 264 & 51\% & 10 & 6.9\% & 1171 & 44\% & 25 & 4.7\% \\
-0.20--0.30 & 704 & 66\% & 13 & 2.7\% & 2747 & 59\% & 59 & 3.5\% \\
-0.30--0.50 & 1203 & 81\% & 4 & 0.4\% & 4394 & 72\% & 50 & 1.6\% \\
-$>0.50$ & 1327 & 88\% & 3 & 0.3\% & 4560 & 79\% & 46 & 1.3\% \\
-\enddata
-\tablecomments{The amplitude bins include their upper limits. $N$ is the number of objects and $k$ the number of doubled periods. $f_2$ is the number of doubled solutions divided by the number of correct plus doubled solutions. Values of $f_2$ based on fewer than ten doubled periods ($k<10$) are uncertain by a factor of two or more. For $U\ge2$ the table includes 14 doubled periods with $\Pl<2.4$\,h, which DR4 cannot find at the true period and which are excluded in the text; there are none for $U=3$. Eight doubled $U\ge2$ objects have no amplitude.}
-\end{deluxetable*}
+
 
 \begin{deluxetable}{lrrrr}
 \tablecaption{Breakdown of the DR4 periods that disagree with the LCDB.\label{tab:wrong}}
@@ -154,8 +169,10 @@ All wrong & 893 & 24.2 & 5085 & 32.7 \\
 \tablecomments{Percentages of all objects in the sample (3696 and 15,568). Each wrong period is counted once, in the first category of the list that applies. Other simple ratios are 3/2, 2/3, 3, 1/3 and 4; ``within 10\%'' means $0.02<|R-1|\le0.10$. The percentages add up to the total within rounding.}
 \end{deluxetable}
 
+\needspace{8\baselineskip}
 \section{Two systematic errors}\label{sec:errors}
 
+\needspace{5\baselineskip}
 \subsection{Period doubling}\label{sec:doubling}
 
 Doubling is concentrated at low amplitudes. Because the numbers are small, we use a wide low-amplitude bin: $f_2$ is 7.5\% (16 of 212) for amplitudes below 0.2\,mag (6 of 67 below 0.15\,mag), and 0.3\% (7 of 2146) above 0.3\,mag (Table~\ref{tab:amp} and Figure~\ref{fig:amp}, right). None of the doubled $U=3$ periods has $\Pl<2.4$\,h; for $U\ge2$ we left out the 14 that do, since DR4 could not have found them at the true period. We fitted a logistic regression of doubling against $\log A_{\max}$, log diameter, log period and albedo to the 9379 correct or doubled $U\ge2$ objects with $\Pl\ge2.4$\,h that have all four quantities (194 of them doubled). The amplitude is by far the strongest predictor ($z=-9.1$); doubling also becomes somewhat more frequent with increasing period ($z=+3.1$), while diameter and albedo are not significant. About half of the LCDB albedos are one of three default values for the taxonomic class (0.20, 0.057 and 0.13), so this test of albedo is weak.
@@ -166,7 +183,7 @@ Figure~\ref{fig:lc} shows this in the DR4 photometry. For (10) Hygiea, whose rot
 
 \begin{figure*}
 \centering
-\includegraphics[width=0.85\textwidth]{figures/fig7_lightcurves.png}
+\includegraphics[width=0.70\textwidth]{figures/fig7_lightcurves.png}
 \caption{DR4 epoch photometry (one point per transit, corrected for light travel time, with a linear phase function removed) folded at the reference period (left) and at the DR4 period (right); two cycles are shown. The curves are two-harmonic Fourier fits at the folding period. From top to bottom: (4954) Eric, amplitude 0.80\,mag, where DR4 is correct; (10) Hygiea, whose DR4 period is doubled; (5186) Donalu, a fast rotator whose DR4 period lies on the alias $\Fdr=\Fl-12$\perday; and the tidally locked satellite Rhea, whose DR4 period is twice its orbital period. Because a fold at a fixed period ignores the changing viewing geometry (the synodic and sidereal periods differ by a fraction of order $P/1\,{\rm yr}$) and LCDB periods are rounded, each folding period was adjusted within $\pm0.1\%$ to the value at which the Fourier series fits best. For comparison, the same procedure at 40 random periods of 5--40\,h explains a median of 7--21\% of the variance for these four objects.}
 \label{fig:lc}
 \end{figure*}
@@ -175,24 +192,26 @@ Doubled solutions are hard to recognize from the DR4 table. At amplitudes below 
 
 Part of the 2:1 peak in comparisons with the LCDB is due to errors of the reference, as \citet{Cellino2026} suggested. For LCDB periods of quality $U=2$, $f_2$ at amplitudes above 0.3\,mag is about six times higher than for $U=3$ (1.9\% against 0.3\%), and three quarters of these cases are compared with periods from dense wide-field surveys (Appendix~\ref{app:u2}). For $U=3$ objects at low amplitudes, by contrast, the doubling occurs in DR4.
 
-\begin{deluxetable*}{lrlcrlccl}
+\begin{deluxetable*}{lrcrlcccl}
 \tablecaption{Examples of doubled and aliased DR4 periods among asteroids with $U=3$.\label{tab:objects}}
+\tabletypesize{\footnotesize}
 \tablehead{\colhead{Asteroid} & \colhead{$\Pl$ (h)} & \colhead{$A_{\max}$} & \colhead{$\Pdr$ (h)} & \colhead{Relation} & \colhead{Flags} & \colhead{$b/a$} & \colhead{$p$} & \colhead{Comment}}
 \startdata
 (10) Hygiea & 13.828 & 0.27 & 27.659 & $2P$ & 0 & 0.78 & 0.87 & nearly spherical; Figure~\ref{fig:lc} \\
 (154) Bertha & 25.224 & 0.10 & 50.431 & $2P$ & 32 & 0.94 & 0.51 & oblate model \\
 (236) Honoria & 12.338 & 0.27 & 24.666 & $2P$ & 0 & 0.89 & 0.55 & \\
 (1741) Giclas & 2.943 & 0.15 & 5.885 & $2P$ & 0 & 0.79 & 0.79 & \\
-(2760) Kacha & 26.247 & 0.27 & 52.993 & $2P$ & 0 & 0.81 & 0.62 & 53\,h also from DR2 \citep{DurechHanus2018}; 26.5\,h from DR3 \citep{DurechHanus2023} \\
+(2760) Kacha & 26.247 & 0.27 & 52.993 & $2P$ & 0 & 0.81 & 0.62 & 53\,h from DR2, 26.5\,h from DR3$^{a}$ \\
 (5186) Donalu & 3.153 & 0.37 & 14.772 & $\Fdr=\Fl-12$ & 8 & 0.78 & 0.19 & Figure~\ref{fig:lc} \\
 (1497) Tampere & 3.302 & 0.42 & 18.962 & $\Fdr=\Fl-12$ & 0 & 0.82 & 0.62 & \\
 (453) Tea & 6.812 & 0.37 & 5.367 & $\Fdr=16-\Fl$ & 8 & 0.79 & 0.79 & \\
 (632) Pyrrha & 4.117 & 0.40 & 139.816 & $\Fdr=12-\Fl$ & 8 & 0.77 & 0.25 & \\
 (1804) Chebotarev & 4.026 & 0.48 & 1237.6 & $\Fdr=12-\Fl$ & 24 & 0.76 & 0.01 & \\
 \enddata
-\tablecomments{$A_{\max}$ in magnitudes; $p$ is the out-of-fold reliability score (Section~\ref{sec:score}). The relation gives the frequency relation in cycles per day, with $F=48/P$ for $P$ in hours. Flags are the decimal value of \code{phot_inversion_flags}: 8, residual $>0.05$\,mag; 16, $P<3$\,h or $>500$\,h; 32, $b/a>0.90$; 64, $b/a<0.30$.}
+\tablecomments{$A_{\max}$ in magnitudes; $p$ is the out-of-fold reliability score (Section~\ref{sec:score}). The relation gives the frequency relation in cycles per day, with $F=48/P$ for $P$ in hours. Flags are the decimal value of \code{phot_inversion_flags}: 8, residual $>0.05$\,mag; 16, $P<3$\,h or $>500$\,h; 32, $b/a>0.90$; 64, $b/a<0.30$. $^{a}$\citet{DurechHanus2018} and \citet{DurechHanus2023}.}
 \end{deluxetable*}
 
+\needspace{5\baselineskip}
 \subsection{Aliases of the Gaia spin period}\label{sec:aliases}
 
 The LCDB periods come from many instruments and observing strategies, whereas DR4 has a single, regular sampling pattern, so aliases tied to that pattern are to be expected. Since such aliases belong to DR4 and not to the reference, we use the whole $U\ge2$ sample to detect them and the $U=3$ sample to measure how often they occur. We looked for regularities among the 4821 objects with $U\ge2$ whose DR4 period is neither correct, doubled nor halved. In a plot of $\Fdr$ against $\Fl$ some of them form straight lines (Figure~\ref{fig:alias}a), and when the differences $\Fdr-\Fl$ and the sums $\Fdr+\Fl$ are folded with the Gaia spin frequency of 4\perday, both show a sharp peak at zero (Figure~\ref{fig:alias}b). We counted the objects within 0.05\perday\ of each of the 24 relations $\Fdr-\Fl=4k$ ($k=\pm1,\ldots,\pm8$) and $\Fdr+\Fl=4k$ ($k=1,\ldots,8$), and estimated the background from the counts at offsets of $\pm1.5$ and $\pm2$\perday. For the significance we described the uncertain background rate with a gamma distribution derived from the four control counts (with a flat prior). The count in the signal window then follows a negative binomial distribution, and we multiplied the resulting probabilities by 24, the number of relations tested, and converted them to one-sided Gaussian significances. Five alias families are significant at more than $3\sigma$ after this correction (Table~\ref{tab:alias}). The families $\Fdr=\Fl-12$ and $12-\Fl$ are the same alias, $\Fdr=|\Fl-12|$, for $\Fl$ above and below 12\perday, and the same holds for 16\perday. For 88\% of the members the DR4 period is longer than the LCDB period. The families $\Fdr=\Fl-12$ and $\Fl-16$ lengthen the period by construction, and the reflected families do so whenever $\Fl$ exceeds half the alias frequency, as it does for most fast rotators. Shifts in the opposite direction are limited because DR4 contains no periods below 2.4\,h, so that $\Fdr$ cannot exceed 20\perday, and the family $\Fdr=\Fl+12$ is not significant (Table~\ref{tab:alias}).
@@ -210,6 +229,7 @@ Aliased solutions are flagged more often than doubled ones: only 22\% of them ha
 
 \begin{deluxetable}{lrrrr}
 \tablecaption{Alias families among wrong DR4 periods.\label{tab:alias}}
+\tabletypesize{\footnotesize}
 \tablehead{\colhead{Relation} & \colhead{$N$} & \colhead{Background} & \colhead{Significance} & \colhead{$N$} \\
 \colhead{} & \colhead{$U\ge2$} & \colhead{$U\ge2$} & \colhead{} & \colhead{$U=3$}}
 \startdata
@@ -227,8 +247,10 @@ $\Fdr=24-\Fl$ & 12 & 5.25 & $<1\sigma$ & \nodata \\
 
 Gaia observes an asteroid in short sequences of transits. Their spacing is set by the 6\,h spin period and by the basic angle of $106.5^\circ$ between the two fields of view, which the scan covers in 106.5\,min \citep{Gaia2016}. We computed the spectral window $W(f)=|\sum_j \exp(2\pi i f t_j)/N|^2$ from the actual DR4 transit times $t_j$ of 300 asteroids (Figure~\ref{fig:alias}c). The window is a comb of narrow peaks at multiples of 4\perday, whose heights follow an envelope that repeats every 13.5\perday, the frequency corresponding to the 106.5-min interval between the two fields of view: the peaks at 8 and 20\perday\ are at the level of the background ($W=0.02$ and 0.007), while those at 12\perday\ (0.16), 4\perday\ (0.13), 28\perday\ (0.10), and 16 and 24\perday\ (0.07) are strong; the median of $W$ between 0 and 32\perday\ is 0.016. A signal at frequency $F$ is therefore partly degenerate with signals at $F\pm4k$\perday\ and, because the time series is real-valued, at $4k-F$ \citep[see also][]{EyerMignard2005}. The observed families correspond to the peaks at 12, 16 and 28\perday, but the peaks at 4 and 24\perday\ produce no significant families: $\Fdr=\Fl-4$ and $\Fl+4$ have seven objects each, against backgrounds of 19 and 13. The window alone therefore does not explain which aliases occur. Injection--recovery tests with the real DR4 sampling and a simple periodogram do not reproduce the alias rate either (Appendix~\ref{app:sim}), so the aliases probably depend on details of the inversion, such as the genetic search and the choice among the 30 runs. Spurious periods caused by scan-angle-dependent biases, as found by \citet{Holl2023} in Gaia DR3 time series, are a different effect, since here the rotational signal is real and only its frequency is wrong. Such a bias may explain Ceres, whose DR4 frequency is within 0.002\perday\ of 4\perday\ (Appendix~\ref{app:bench}). In the whole catalog, however, the excess of DR4 frequencies within 0.02\perday\ of 4\perday\ is small (229 objects, against 161--201 in four control windows at 3.90--4.10\perday).
 
+\needspace{8\baselineskip}
 \section{The reliability score}\label{sec:score}
 
+\needspace{5\baselineskip}
 \subsection{Performance}\label{sec:perf}
 
 The out-of-fold score has an area under the ROC curve (AUC) of $0.899\pm0.006$ for the $U=3$ objects and $0.847\pm0.004$ for all $U\ge2$ objects (standard deviations over 1000 bootstrap resamples of the objects, with the out-of-fold scores held fixed, so that the variance due to refitting is not included). On the held-out 20\% test set the AUC is 0.88 for $U=3$ (734 objects) and 0.85 for $U\ge2$, consistent with the cross-validation. Logistic regression, a random forest and a neural network with two hidden layers, calibrated in the same way, give AUCs of 0.837 to 0.845 (0.884 to 0.896 for $U=3$) and similar precision at a score of 0.7, at which they retain 61--63\% of the objects (Table~\ref{tab:models}). In a paired bootstrap, the AUCs of the three non-linear classifiers differ by at most 0.006 (0.004 for $U\ge2$), with uncertainties of 0.001--0.003, and logistic regression is lower by $0.010\pm0.001$ ($0.014\pm0.003$ for $U=3$); the choice of classifier therefore matters little. A model trained on the 3696 $U=3$ objects alone is slightly worse on them (AUC 0.889 against 0.899; paired difference $0.009\pm0.003$), so the noisier $U=2$ labels do not harm the classifier, and the larger training set, which extends to fainter objects, helps. The most useful inputs, measured by permutation importance on the held-out 20\%, are $b/a$, the period, the pole latitude and the residual, followed by the extrapolated magnitude and the number of transits; correlated inputs share their importance, and the flag bits add nothing, as expected, since they are thresholds on quantities that are already used.
@@ -274,12 +296,14 @@ Score $\ge0.9$ & 31.2\% & 96.6\% & 39.8\% & 53.3\% & 0.56 & 4.4\% & 24.1\% & 92.
 \end{deluxetable*}
 
 
+\needspace{5\baselineskip}
 \subsection{Calibration and what the score does not capture}\label{sec:limits}
 
 Against the $U\ge2$ labels on which it was trained, the score is well calibrated (Figure~\ref{fig:score}, left), and the predicted and observed fractions of correct periods agree to within 0.5 percentage points in each of six bins of extrapolated magnitude from below 12 to 17. Against the $U=3$ periods the score is conservative at the high end: for scores of 0.7--0.8, 0.8--0.9 and 0.9--1 the observed fractions of correct periods are 82\%, 94\% and 97\%, whereas for $U\ge2$ they are 77\%, 86\% and 92\%, close to the predicted values. Over all $U=3$ objects the mean score is 0.72, and 76\% of the periods are correct. Much of this difference is probably due to wrong $U=2$ reference periods, which lower the score of objects that resemble them.
 
 The score has four limitations. First, it is the probability of agreeing with the LCDB, and so it inherits the selection and the errors of the LCDB (Section~\ref{sec:beyond}). Second, it is calibrated as a function of the quantities it uses, but not of the amplitude, which DR4 does not give: for $U=3$ objects with $A_{\max}\le0.1$\,mag the mean score is 0.28 while only 20\% of the periods are correct, and for 0.1--0.15\,mag the numbers are 0.42 and 34\% (for $U\ge2$, 0.34 against 22\% for 296 objects below 0.1\,mag); above 0.3\,mag the score is too low (0.79 against 85\%). Third, it recognizes doubled solutions only partly: their median score is 0.62, compared with 0.82 for all labeled objects, but Hygiea has 0.87 and Giclas 0.79 (Table~\ref{tab:objects}), so a high score does not exclude $\Pdr/2$. Fourth, it removes almost all long DR4 periods. Among the labeled $U\ge2$ objects with DR4 (not LCDB) periods longer than 200\,h, 22\% are correct (24\% for $U=3$), but only 3 of 1043 have a score of at least 0.8, because the score uses the period and the residual, which are both larger for slow rotators.
 
+\needspace{5\baselineskip}
 \subsection{Application to the whole catalog and the distribution of reliable periods}\label{sec:catalog}
 
 For all 55,488 DR4 solutions the score predicts 29,914 correct periods (mean score 0.54). The labeled objects have a mean out-of-fold score of 0.67, but the 39,920 objects without an LCDB period of quality $U\ge2$ have a mean of only 0.49. Part of this difference arises because the latter are fainter, that is, mostly smaller, but at extrapolated magnitudes between 14 and 15 the mean score is still 0.52 for objects without an LCDB period and 0.66 for those with one. At a fixed magnitude, the objects without an LCDB period have rounder DR4 shapes (median $b/a$ of 0.69 against 0.62), fewer transits (43 against 48) and longer periods (13.8 against 9.4\,h), and all three go with a lower success rate. A probable reason is that ground-based periods are easier to obtain, and more often published, for asteroids with large amplitudes and short periods \citep{Marciniak2015}. If these objects also have smaller amplitudes at a given $b/a$, magnitude and period, the score overestimates their success rate (Section~\ref{sec:limits}). Errors in the $U=2$ labels act in the opposite direction, so the sign of the net bias is not known.
@@ -316,22 +340,27 @@ $>200$ & 1.7\% & 3.3\% & 0.0\% & 64 & 45\% & 2\% \\
 
 The accompanying table (see Data availability) gives the score, a flag for $b/a>0.85$, the half period and the five alias periods for every DR4 solution.
 
+\needspace{8\baselineskip}
 \section{Discussion}\label{sec:discussion}
 
+\needspace{5\baselineskip}
 \subsection{Beyond the LCDB as a reference}\label{sec:beyond}
 
 Our comparison, like that of \citet{Cellino2026}, rests on the LCDB. Its quality code is a judgment by the compilers based on the published lightcurves, not a statistical measure, and it has no stated error rate. Our comparison quantifies this: DR4 agrees with 76\% of the $U=3$ periods but with only 65\% of the $U=2$ ones, many of the doubled $U=2$ periods are probably errors of the reference, and 495 periods differ from DR4 by the daily alias of ground-based observations (Appendix~\ref{app:u2}). Using the LCDB as ground truth therefore mixes errors of DR4 with errors of the reference. A score like ours is one alternative to such a judgment: a calibrated and reproducible probability computed from the solution itself. But it is still anchored to the LCDB through its training labels, and it inherits the LCDB's preference for large amplitudes and short periods. Removing that dependence would require labels that do not come from a single compilation: agreement between independent determinations from different data and methods (dense lightcurves, TESS, ZTF and ATLAS inversions, DAMIT models), and injection--recovery tests through the actual DR4 pipeline, which would give the failure rate as a function of the true period, amplitude and shape without any external reference. Planetary satellites and other objects with known periods provide a small but certain benchmark for such tests.
 
+\needspace{5\baselineskip}
 \subsection{Application to other surveys}\label{sec:surveys}
 
 The two failure modes are general. A model with two maxima per rotation, whether an ellipsoid or a double-peaked folding convention, will double the periods of single-peaked lightcurves in any survey. Surveys that report the highest peak of a single-term periodogram make the opposite error: for a double-peaked lightcurve they find half the rotation period, unless the period is doubled by convention. Every survey also has aliases set by its sampling, and its spectral window tells which alias families to expect. For ground-based surveys such as ZTF, Pan-STARRS, ATLAS and the Rubin Observatory LSST \citep{Masci2019, Ivezic2019} the dominant alias is the daily one at 1\perday, which we see in the survey-derived LCDB periods, and methods to remove it have been compared by \citet{Kramer2023}; combining ground-based and space-based data also suppresses it \citep{Gowanlock2024}. TESS observes each field nearly continuously for about 27 days, so its periods are limited by the length of a sector rather than by daily gaps \citep{Pal2020, VavilovCarry2025}.
 
 The trained model is specific to Gaia, but the method is not. It needs a subset of objects with trusted periods and a classifier trained on the quantities that the survey publishes for each solution (the amplitude or axial ratio of the fitted model, the period, the residual and the number of observations), calibrated and validated on objects that were not used for training. The selection biases of the labeled subset carry over to the score (Section~\ref{sec:catalog}). For LSST, where the labeled objects will be a small and bright fraction of millions, this caveat will be stronger than for Gaia.
 
+\needspace{5\baselineskip}
 \subsection{Future work}
 
 Other classifiers are unlikely to improve the score much with the present inputs (Table~\ref{tab:models}). The four classifiers agree, and the AUC is higher against $U=3$ than against $U\ge2$ labels, which suggests that the score is limited by errors in the labels and not by the classifier, although the two samples also differ in brightness and amplitude. Inputs computed from the epoch photometry are more promising. The DR4 periods could be checked with several period-finding methods that make different assumptions about the shape of the lightcurve, for example multi-harmonic Lomb--Scargle periodograms, phase dispersion minimization and conditional entropy \citep{VanderPlas2018, Stellingwerf1978, Graham2013}; Lomb--Scargle searches of whole catalogs are fast on graphics processors \citep{Gowanlock2021}. In particular, a comparison of one-harmonic and two-harmonic fits at $\Pdr$ and $\Pdr/2$ would give a direct indicator of doubling that the catalog columns cannot provide. The periodograms of the satellites, which recover the true period for eight of the nine tidally locked ones and for Phoebe (Appendix~\ref{app:bench}), and the folds of Figure~\ref{fig:lc} show that the DR4 photometry contains this information.
 
+\needspace{8\baselineskip}
 \section{Conclusions and recommendations}\label{sec:conclusions}
 
 We have derived a probability that each Gaia DR4 asteroid rotation period is correct. It is calibrated against LCDB periods, has an AUC of 0.90 for the most reliable ones ($U=3$), and selects samples that are much cleaner than those selected with the DR4 flags: a score of at least 0.8 keeps 59\% of the $U=3$ asteroids, of which 95\% have correct periods, while the unflagged solutions are 60\% of the sample with 85\% correct. Four different classifiers give nearly the same result. The score, its out-of-fold version for the labeled objects, and the half and alias periods are published for all 55,488 solutions.
@@ -349,9 +378,9 @@ The score is anchored to the LCDB. It is too high at low amplitudes, it recogniz
 
 Gaia DR5 will contain about twice as many transits per object \citep{Cellino2026}. The sampling, and therefore the spectral window, will be similar, but the longer data set may make it easier to distinguish the true frequency from its aliases. The doubling, however, comes from the model and will remain unless the inversion also tests a model with one maximum per rotation, for example a sphere with an albedo that varies with longitude.
 
-\begin{acknowledgments}
+\vskip 5.8mm plus 1mm minus 1mm\noindent%
 This work has made use of data from the European Space Agency (ESA) mission Gaia (\url{https://www.cosmos.esa.int/gaia}), processed by the Gaia Data Processing and Analysis Consortium (DPAC, \url{https://www.cosmos.esa.int/web/gaia/dpac/consortium}). Funding for the DPAC has been provided by national institutions, in particular the institutions participating in the Gaia Multilateral Agreement. We thank B.~D. Warner, A.~W. Harris and P. Pravec for making the Asteroid Lightcurve Database publicly available. We thank M.~Gowanlock for detailed comments on an earlier version of this paper. This research has made use of NASA's Astrophysics Data System.
-\end{acknowledgments}
+\par\vskip 6pt
 
 \facilities{Gaia}
 
@@ -362,9 +391,10 @@ The code (with a script that downloads the DR4 data and runs all steps in order)
 
 \appendix
 
+\needspace{8\baselineskip}
 \section{Objects with independently known periods}\label{app:bench}
 
-DR4 contains solutions for 17 planetary satellites. Nine of them are tidally locked, so their rotation periods are equal to their orbital periods.\footnote{Orbital periods from the JPL Solar System Dynamics planetary satellite tables, \url{https://ssd.jpl.nasa.gov/sats/elem/}.} For eight of these (Table~\ref{tab:bench}) the DR4 period is 1.9981 to 2.0006 times the orbital period (mean 1.9994, standard deviation 0.0008), and four of them have no flag set. The ninth, Iapetus, whose leading hemisphere is about ten times darker than the trailing one \citep{SpencerDenk2010}, has a flagged solution with a ratio of 2.038, which is still within our 2\% tolerance. A Lomb--Scargle periodogram of the DR4 epoch photometry (Section~\ref{sec:periods}) has its highest peak within 0.1\% of the orbital period for seven of the eight satellites and within 0.7\% for Iapetus. For these seven the periodogram power is 0.61--0.93 at the orbital period and at most 0.16 at twice the orbital period. The exception is Triton, whose highest peak is at 1.33 times the orbital period. The DR4 photometry of these satellites is thus single-peaked at the rotation period, as expected for the Saturnian satellites from the known brightness differences between their leading and trailing hemispheres \citep{Noland1974, SpencerDenk2010}, and the ellipsoid fits it at twice that period. The satellites are bright and close to a planet, and scattered light or photometric errors that depend on the scan direction may also affect their photometry; we have not modeled these effects. The irregular satellite Phoebe rotates with a period of 9.2735\,h \citep{Bauer2004}, and its lightcurve is dominated by albedo features. DR4 gives 18.549\,h with no flag set, although the periodogram of the 101 DR4 transits has its highest peak at 9.274\,h.
+DR4 contains solutions for 17 planetary satellites. Nine of them are tidally locked, so their rotation periods are equal to their orbital periods (taken from the planetary satellite tables of JPL Solar System Dynamics, \url{https://ssd.jpl.nasa.gov/sats/elem/}). For eight of these (Table~\ref{tab:bench}) the DR4 period is 1.9981 to 2.0006 times the orbital period (mean 1.9994, standard deviation 0.0008), and four of them have no flag set. The ninth, Iapetus, whose leading hemisphere is about ten times darker than the trailing one \citep{SpencerDenk2010}, has a flagged solution with a ratio of 2.038, which is still within our 2\% tolerance. A Lomb--Scargle periodogram of the DR4 epoch photometry (Section~\ref{sec:periods}) has its highest peak within 0.1\% of the orbital period for seven of the eight satellites and within 0.7\% for Iapetus. For these seven the periodogram power is 0.61--0.93 at the orbital period and at most 0.16 at twice the orbital period. The exception is Triton, whose highest peak is at 1.33 times the orbital period. The DR4 photometry of these satellites is thus single-peaked at the rotation period, as expected for the Saturnian satellites from the known brightness differences between their leading and trailing hemispheres \citep{Noland1974, SpencerDenk2010}, and the ellipsoid fits it at twice that period. The satellites are bright and close to a planet, and scattered light or photometric errors that depend on the scan direction may also affect their photometry; we have not modeled these effects. The irregular satellite Phoebe rotates with a period of 9.2735\,h \citep{Bauer2004}, and its lightcurve is dominated by albedo features. DR4 gives 18.549\,h with no flag set, although the periodogram of the 101 DR4 transits has its highest peak at 9.274\,h.
 
 The DR4 period of Himalia (7.7818\,h) agrees with that of \citet{Pilcher2012} (7.7819\,h). Hyperion rotates chaotically \citep{Klavetter1989}, and its flagged DR4 period of 311\,h has no meaning. We did not compare the periods of the other five irregular satellites of Jupiter (Elara, Sinope, Carme, Lysithea and Pasiphae); the irregular satellites are discussed in a companion paper \citep{ChawlaHimalia}.
 
@@ -398,6 +428,7 @@ Phoebe & 9.2735 & 18.549 & 2.0002 & 0 & 0.86 & single-peaked lightcurve \\
 \tablecomments{For the tidally locked satellites $P_{\rm ref}$ is the orbital period. For Phoebe it is from \citet{Bauer2004}, for Himalia from \citet{Pilcher2012}, for Ceres from \citet{Chamberlain2007}, and for the other objects from the LCDB (for Hygiea established by \citealt{Vernazza2020}). The nine tidally locked satellites, Phoebe, Hygiea, Boliviana and Quaoar are within 2\% of a factor of two. Flags are the decimal value of \code{phot_inversion_flags} (see Table~\ref{tab:objects}). A value of $b/a=0.15$ is the lower limit of the fit (561 solutions in the catalog).}
 \end{deluxetable*}
 
+\needspace{8\baselineskip}
 \section{LCDB periods of quality $U=2$}\label{app:u2}
 
 The LCDB records whether a period comes from a wide-field survey (column \code{SurvA}). Of our 15,568 objects with $U\ge2$, 5170 have periods from sparse wide-field surveys such as PTF and ZTF, 4275 from dense wide-field surveys such as TESS and K2, and 1084 from lightcurve inversion of sparse survey data, which can include Gaia DR2 photometry \citep[e.g.,][]{DurechHanus2018}. Only 5039 periods (32\%) are from classical lightcurves, among them 3534 of the 3696 periods with $U=3$. The success rate depends strongly on the type of reference (Table~\ref{tab:reftype}). The high agreement with periods from sparse-data inversion is not an independent test, since these can include Gaia photometry. Without these 1084 objects the out-of-fold AUC for the remaining $U=3$ objects is 0.895, against 0.898 for the adopted model on the same objects, and at a score of 0.8 both keep 59\% of them with a precision of 95\%, so they have no measurable effect on the score. The overall rate for $U\ge2$ is thus an average over very different references.
@@ -421,6 +452,7 @@ One alias comes from the reference catalog. There are 495 objects with $\Fdr-\Fl
 
 For the $U\ge2$ sample, the counterparts of the numbers in the recommendations of Section~\ref{sec:conclusions} are as follows: 24\% of the unflagged periods disagree with the LCDB; of the 1365 objects with $b/a>0.85$, 33\% have correct periods and 2.9\% doubled ones; and of the 2769 DR4 periods longer than 50\,h, 39\% are correct and 34\% belong to objects with LCDB periods shorter than 50\,h.
 
+\needspace{8\baselineskip}
 \section{Injection--recovery tests}\label{app:sim}
 
 To test the effect of the sampling alone, we injected synthetic lightcurves into the real DR4 transit times and phase angles of 120 asteroids from the LCDB sample, in two sets. In the first set we used two kinds of signal (Section~\ref{sec:doubling}). A single-peaked lightcurve, $A\cos(2\pi t/P+\phi)$, stands for a body whose brightness variation is dominated by albedo. A double-peaked lightcurve, $A\cos(4\pi t/P+\phi)$ plus a first harmonic with 0.15 times that amplitude (our choice), stands for an elongated body. The semi-amplitude $A$ was drawn between 0.05 and 0.3\,mag (peak-to-peak 0.1--0.6\,mag), and the true period took nine values between 2.5 and 40\,h. We added Gaussian noise with $\sigma=[0.02^2+(0.3A)^2]^{1/2}$\,mag, where we chose the second term to represent the changes of the lightcurve with viewing geometry that a fixed sinusoid does not describe. The second, harder set was restricted to fast rotators (2.5--6\,h) with low semi-amplitudes of 0.03--0.15\,mag that varied by $\pm60\%$ over the mission, a phase drift of up to one cycle, and noise of 0.02\,mag added in quadrature to $0.5A$.
