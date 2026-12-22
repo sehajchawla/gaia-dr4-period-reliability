@@ -21,10 +21,10 @@ manuscript needs a TeX distribution with `latexmk` and the AASTeX 6.3.1 class (p
 
 Notes on determinism:
 
-- Every random step is seeded, and rerunning scripts 02-20 on the committed data (with network access for 15 and 19, and the epoch
+- Every random step is seeded, and rerunning scripts 02-21 on the committed data (with network access for 15 and 19, and the epoch
   download of 03 only if `data/epochs_sample.csv` is missing) reproduces the committed CSV files
   and figures exactly.
-- The printed output of scripts 05-20 is saved in `data/logs/<script>.txt` (`run_all.sh` writes a log for every script); the numbers quoted in the paper can be
+- The printed output of scripts 02, 05, 07-09 and 11-21 is saved in `data/logs/<script>.txt` (`run_all.sh` writes a log for every script, the simulations one per process); the numbers quoted in the paper can be
   found there (`data/numbers_20.txt` is a copy of the log of script 20).
 - The cross-validation folds depend on the row order of `data/dr4_spin.csv`. The committed file is the snapshot used
   in the paper, and `run_all.sh` does not download it again if it exists. A fresh download (now sorted by
@@ -51,9 +51,10 @@ Where each number in the paper comes from:
 | `14_checks.py`, `17_more_numbers.py` | the remaining numbers quoted in the text, the examples in Table 4, LCDB reference types (Table 10, Appendix B), the Melpomene, Boliviana and Quaoar rows of Table 9 |
 | `15_satellites.py` | planetary satellites and Phoebe: satellite rows of Table 9 (Appendix A) and periodograms (`data/satellites.csv`) |
 | `16_window.py` | spectral window of the DR4 sampling (`data/spectral_window.csv`) |
-| `18_score_checks.py` | classifier comparison (Table 6, `data/score_model_comparison.csv`), held-out test, precision/recall/accuracy (Table 7, `data/score_thresholds.csv`), test without sparse-inversion labels (Appendix B), period-distribution figure (`fig6_period_dist.png`, Figure 7 of the paper; `data/period_dist_score.csv`) |
+| `18_score_checks.py` | classifier comparison (Table 6, `data/score_model_comparison.csv`), held-out test, precision/recall/accuracy (Table 7, `data/score_thresholds.csv`), test without sparse-inversion labels (Appendix B), period-distribution figure (`fig6_period_dist.png`, Figure 8 of the paper; `data/period_dist_score.csv`) |
 | `19_example_lightcurves.py` | example lightcurves (`fig7_lightcurves.png`, Figure 4 of the paper; epochs with geometry saved in `data/examples/`) |
 | `20_u3_numbers.py` | the numbers for the $U=3$ sample used in the main text, the breakdown of wrong periods (Table 3), the $U=3$ column of Table 5, AUC uncertainties, calibration in score bins, selection function and period distribution (Table 8), permutation importance on held-out data (`data/numbers_20.txt`, `data/selection_function.csv`, `data/calibration_bins.csv`, `data/period_dist_score_oof.csv`) |
+| `21_heatmaps.py` | fraction of correct periods for $U=3$ under cuts on two quantities at once: transits with $b/a$, residual or score (`fig8_heatmaps.png`, Figure 7 of the paper; `data/heatmap_cuts.csv`) |
 
 `13_sim_results.py` also writes a diagnostic figure of the simulation (`figures/fig6_simulation.png`) that is not used in the paper.
 

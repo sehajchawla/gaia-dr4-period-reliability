@@ -34,8 +34,9 @@ py scripts/11_figures.py                # Figures 1, 2, 3, 5, 6
 py scripts/14_checks.py                 # further numbers quoted in the text
 py scripts/15_satellites.py             # satellites and Phoebe (Table 9, periodograms)
 py scripts/17_more_numbers.py           # remaining numbers, Table 4 (examples), Table 10 (LCDB reference types)
-py scripts/18_score_checks.py           # classifier comparison (Table 6), held-out test, precision/recall (Table 7), Figure 7
+py scripts/18_score_checks.py           # classifier comparison (Table 6), held-out test, precision/recall (Table 7), Figure 8
 py scripts/19_example_lightcurves.py    # Figure 4 (example lightcurves)
+py scripts/21_heatmaps.py               # cuts on two quantities at once (Figure 7)
 py scripts/20_u3_numbers.py             # U=3 numbers, uncertainties, Tables 3 and 8
 cp data/logs/20_u3_numbers.txt data/numbers_20.txt
-mkdir -p paper/latex/figures && cp figures/fig[1-5]_*.png figures/fig6_period_dist.png figures/fig7_lightcurves.png paper/latex/figures/
+mkdir -p paper/latex/figures && cp figures/fig[1-5]_*.png figures/fig6_period_dist.png figures/fig7_lightcurves.png figures/fig8_heatmaps.png paper/latex/figures/
