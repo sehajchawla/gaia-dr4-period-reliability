@@ -133,15 +133,41 @@
 Chawla, S.~H. 2026, Is Himalia a captured Trojan? Jupiter's irregular
   satellites and their candidate source populations in Gaia DR4, in preparation
 
-\bibitem[{{Durech} {et~al.}(2010){Durech}, {Sidorin}, \&
+\bibitem[{{\v{D}}urech \& {Hanu{\v{s}}}(2018)}]{DurechHanus2018}
+{\v{D}}urech, J., \& {Hanu{\v{s}}}, J. 2018, \aap, 620, A91,
+  \dodoi{10.1051/0004-6361/201834007}
+
+\bibitem[{{\v{D}}urech \& {Hanu{\v{s}}}(2023)}]{DurechHanus2023}
+---. 2023, \aap, 675, A24, \dodoi{10.1051/0004-6361/202345889}
+
+\bibitem[{{\v{D}}urech \& {Hanu{\v{s}}}(2026)}]{DurechHanus2026}
+---. 2026, \aap, 714, A462, \dodoi{10.1051/0004-6361/202662316}
+
+\bibitem[{{\v{D}}urech {et~al.}(2018){\v{D}}urech, {Hanu{\v{s}}}, \&
+  {Al{\'\i}-Lagoa}}]{Durech2018}
+{\v{D}}urech, J., {Hanu{\v{s}}}, J., \& {Al{\'\i}-Lagoa}, V. 2018, \aap, 617,
+  A57, \dodoi{10.1051/0004-6361/201833437}
+
+\bibitem[{{\v{D}}urech {et~al.}(2016){\v{D}}urech, {Hanu{\v{s}}}, {Oszkiewicz},
+  \& {Van{\v{c}}o}}]{Durech2016}
+{\v{D}}urech, J., {Hanu{\v{s}}}, J., {Oszkiewicz}, D., \& {Van{\v{c}}o}, R.
+  2016, \aap, 587, A48, \dodoi{10.1051/0004-6361/201527573}
+
+\bibitem[{{\v{D}}urech {et~al.}(2010){\v{D}}urech, {Sidorin}, \&
   {Kaasalainen}}]{Durech2010}
-{Durech}, J., {Sidorin}, V., \& {Kaasalainen}, M. 2010, \aap, 513, A46,
+{\v{D}}urech, J., {Sidorin}, V., \& {Kaasalainen}, M. 2010, \aap, 513, A46,
   \dodoi{10.1051/0004-6361/200912693}
 
-\bibitem[{{Durech} {et~al.}(2009){Durech}, {Kaasalainen}, {Warner},
+\bibitem[{{\v{D}}urech {et~al.}(2022){\v{D}}urech, {V{\'a}vra}, {Van{\v{c}}o},
+  \& {Erasmus}}]{Durech2022}
+{\v{D}}urech, J., {V{\'a}vra}, M., {Van{\v{c}}o}, R., \& {Erasmus}, N. 2022,
+  Frontiers in Astronomy and Space Sciences, 9, 809771,
+  \dodoi{10.3389/fspas.2022.809771}
+
+\bibitem[{{\v{D}}urech {et~al.}(2009){\v{D}}urech, {Kaasalainen}, {Warner},
   {Fauerbach}, {Marks}, {Fauvaud}, {Fauvaud}, {Vugnon}, {Pilcher},
   {Bernasconi}, \& {Behrend}}]{Durech2009}
-{Durech}, J., {Kaasalainen}, M., {Warner}, B.~D., {et~al.} 2009, \aap, 493,
+{\v{D}}urech, J., {Kaasalainen}, M., {Warner}, B.~D., {et~al.} 2009, \aap, 493,
   291, \dodoi{10.1051/0004-6361:200810393}
 
 \bibitem[{{Eyer} \& {Mignard}(2005)}]{EyerMignard2005}
@@ -240,11 +266,11 @@ Chawla, S.~H. 2026, Is Himalia a captured Trojan? Jupiter's irregular
 {Graham}, M.~J., {Drake}, A.~J., {Djorgovski}, S.~G., {Mahabal}, A.~A., \&
   {Donalek}, C. 2013, \mnras, 434, 2629, \dodoi{10.1093/mnras/stt1206}
 
-\bibitem[{{Hanu{\v{s}}} {et~al.}(2011){Hanu{\v{s}}}, {{\v{D}}urech},
+\bibitem[{{Hanu{\v{s}}} {et~al.}(2011){Hanu{\v{s}}}, {\v{D}}urech,
   {Bro{\v{z}}}, {Warner}, {Pilcher}, {Stephens}, {Oey}, {Bernasconi},
   {Casulli}, {Behrend}, {Polishook}, {Henych}, {Lehk{\'y}}, {Yoshida}, \&
   {Ito}}]{Hanus2011}
-{Hanu{\v{s}}}, J., {{\v{D}}urech}, J., {Bro{\v{z}}}, M., {et~al.} 2011, \aap,
+{Hanu{\v{s}}}, J., {\v{D}}urech, J., {Bro{\v{z}}}, M., {et~al.} 2011, \aap,
   530, A134, \dodoi{10.1051/0004-6361/201116738}
 
 \bibitem[{{Harris} {et~al.}(1989){Harris}, {Young}, {Bowell}, {Martin},
@@ -448,40 +474,14 @@ Chawla, S.~H. 2026, Is Himalia a captured Trojan? Jupiter's irregular
 {Vavilov}, D.~E., \& {Carry}, B. 2025, \aap, 693, A66,
   \dodoi{10.1051/0004-6361/202348940}
 
-\bibitem[{{{\v{D}}urech} \& {Hanu{\v{s}}}(2018)}]{DurechHanus2018}
-{{\v{D}}urech}, J., \& {Hanu{\v{s}}}, J. 2018, \aap, 620, A91,
-  \dodoi{10.1051/0004-6361/201834007}
-
-\bibitem[{{{\v{D}}urech} \& {Hanu{\v{s}}}(2023)}]{DurechHanus2023}
----. 2023, \aap, 675, A24, \dodoi{10.1051/0004-6361/202345889}
-
-\bibitem[{{{\v{D}}urech} \& {Hanu{\v{s}}}(2026)}]{DurechHanus2026}
----. 2026, \aap, 714, A462, \dodoi{10.1051/0004-6361/202662316}
-
-\bibitem[{{{\v{D}}urech} {et~al.}(2018){{\v{D}}urech}, {Hanu{\v{s}}}, \&
-  {Al{\'\i}-Lagoa}}]{Durech2018}
-{{\v{D}}urech}, J., {Hanu{\v{s}}}, J., \& {Al{\'\i}-Lagoa}, V. 2018, \aap, 617,
-  A57, \dodoi{10.1051/0004-6361/201833437}
-
-\bibitem[{{{\v{D}}urech} {et~al.}(2016){{\v{D}}urech}, {Hanu{\v{s}}},
-  {Oszkiewicz}, \& {Van{\v{c}}o}}]{Durech2016}
-{{\v{D}}urech}, J., {Hanu{\v{s}}}, J., {Oszkiewicz}, D., \& {Van{\v{c}}o}, R.
-  2016, \aap, 587, A48, \dodoi{10.1051/0004-6361/201527573}
-
-\bibitem[{{{\v{D}}urech} {et~al.}(2022){{\v{D}}urech}, {V{\'a}vra},
-  {Van{\v{c}}o}, \& {Erasmus}}]{Durech2022}
-{{\v{D}}urech}, J., {V{\'a}vra}, M., {Van{\v{c}}o}, R., \& {Erasmus}, N. 2022,
-  Frontiers in Astronomy and Space Sciences, 9, 809771,
-  \dodoi{10.3389/fspas.2022.809771}
-
 \bibitem[{{Vernazza} {et~al.}(2020){Vernazza}, {Jorda}, {{\v{S}}eve{\v{c}}ek},
   {Bro{\v{z}}}, {Viikinkoski}, {Hanu{\v{s}}}, {Carry}, {Drouard}, {Ferrais},
   {Marsset}, {Marchis}, {Birlan}, {Podlewska-Gaca}, {Jehin}, {Bartczak},
   {Dudzinski}, {Berthier}, {Castillo-Rogez}, {Cipriani}, {Colas}, {DeMeo},
-  {Dumas}, {Durech}, {Fetick}, {Fusco}, {Grice}, {Kaasalainen}, {Kryszczynska},
-  {Lamy}, {Le Coroller}, {Marciniak}, {Michalowski}, {Michel}, {Rambaux},
-  {Santana-Ros}, {Tanga}, {Vachier}, {Vigan}, {Witasse}, {Yang}, {Gillon},
-  {Benkhaldoun}, {Szakats}, {Hirsch}, {Duffard}, {Chapman}, \&
+  {Dumas}, {\v{D}}urech, {Fetick}, {Fusco}, {Grice}, {Kaasalainen},
+  {Kryszczynska}, {Lamy}, {Le Coroller}, {Marciniak}, {Michalowski}, {Michel},
+  {Rambaux}, {Santana-Ros}, {Tanga}, {Vachier}, {Vigan}, {Witasse}, {Yang},
+  {Gillon}, {Benkhaldoun}, {Szakats}, {Hirsch}, {Duffard}, {Chapman}, \&
   {Maestre}}]{Vernazza2020}
 {Vernazza}, P., {Jorda}, L., {{\v{S}}eve{\v{c}}ek}, P., {et~al.} 2020, Nature
   Astronomy, 4, 136, \dodoi{10.1038/s41550-019-0915-8}
