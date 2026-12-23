@@ -7,6 +7,16 @@ authors:
     orcid: "https://orcid.org/0009-0009-6806-8566"
 repository-code: "https://github.com/sehajchawla/gaia-dr4-period-reliability"
 type: software
+version: "v1.0"
+date-released: "2026-12-23"
+doi: "10.5281/zenodo.25573170"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25573171"
+    description: "Version v1.0, used for the arXiv version of the paper"
+  - type: doi
+    value: "10.5281/zenodo.25573170"
+    description: "All versions (resolves to the latest)"
 license:
   - MIT
   - CC-BY-4.0

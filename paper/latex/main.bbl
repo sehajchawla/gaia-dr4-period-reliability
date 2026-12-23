@@ -129,6 +129,11 @@
 {Chang}, C.-K., {Chen}, Y.-T., {Lehner}, M.~J., {et~al.} 2025, \pasp, 137,
   104509, \dodoi{10.1088/1538-3873/ae0eee}
 
+\bibitem[{{Chawla}(2026)}]{ChawlaZenodo2026}
+{Chawla}, S.~H. 2026, {Code and derived tables for: A reliability score for
+  Gaia DR4 asteroid rotation periods: period doubling and scanning-law
+  aliases}, v1.0,  Zenodo, \dodoi{10.5281/zenodo.25573171}
+
 \bibitem[{{\v{D}}urech \& {Hanu{\v{s}}}(2018)}]{DurechHanus2018}
 {\v{D}}urech, J., \& {Hanu{\v{s}}}, J. 2018, \aap, 620, A91,
   \dodoi{10.1051/0004-6361/201834007}
