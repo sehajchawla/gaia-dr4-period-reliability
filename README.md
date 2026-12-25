@@ -1,6 +1,6 @@
 # A reliability score for Gaia DR4 asteroid rotation periods: period doubling and scanning-law aliases
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25573170.svg)](https://doi.org/10.5281/zenodo.25573170)
+[![arXiv](https://img.shields.io/badge/arXiv-2612.40184-b31b1b.svg)](https://arxiv.org/abs/2612.40184) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25573170.svg)](https://doi.org/10.5281/zenodo.25573170)
 
 Code, derived tables and manuscript for a study of the reliability of the Gaia DR4 asteroid rotation periods
 (`gaiadr4.sso_source.spin_period`). The study compares them with the Asteroid Lightcurve Database (LCDB) and with
@@ -82,10 +82,13 @@ Values are rounded to five decimals; the isotonic calibration gives exactly 0 or
 
 ## Archive and citation
 
+Paper: S. H. Chawla, "A reliability score for Gaia DR4 asteroid rotation periods: period doubling and scanning-law
+aliases", arXiv:2612.40184 (2026), https://arxiv.org/abs/2612.40184.
+
 Version v1.0 of this repository, the version used for the arXiv version of the paper, is archived on Zenodo:
 https://doi.org/10.5281/zenodo.25573171. The DOI https://doi.org/10.5281/zenodo.25573170 covers all versions and
 always resolves to the latest one. If you use the code or the reliability scores, please cite the paper and the
-archived version you used (`CITATION.cff` gives both).
+archived version you used (`CITATION.cff` gives both; GitHub's "Cite this repository" gives the paper).
 
 ## License
 

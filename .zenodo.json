@@ -2,10 +2,37 @@
   "title": "Code and derived tables for: A reliability score for Gaia DR4 asteroid rotation periods: period doubling and scanning-law aliases",
   "upload_type": "software",
   "creators": [
-    {"name": "Chawla, Sehaj Hitesh", "affiliation": "Independent Researcher, Chicago, IL, USA", "orcid": "0009-0009-6806-8566"}
+    {
+      "name": "Chawla, Sehaj Hitesh",
+      "affiliation": "Independent Researcher, Chicago, IL, USA",
+      "orcid": "0009-0009-6806-8566"
+    }
   ],
   "description": "<p>Code that reproduces every number, table and figure of the paper \"A reliability score for Gaia DR4 asteroid rotation periods: period doubling and scanning-law aliases\", together with the derived tables, including the reliability score for all 55,488 Gaia DR4 asteroid rotation periods. The code is released under the MIT License; the derived tables, figures and manuscript are released under CC BY 4.0 (see LICENSE and LICENSE-DATA).</p>",
   "license": "MIT",
-  "keywords": ["asteroids", "rotation periods", "Gaia DR4", "lightcurves", "period doubling", "aliasing", "machine learning", "LCDB"],
-  "access_right": "open"
+  "keywords": [
+    "asteroids",
+    "rotation periods",
+    "Gaia DR4",
+    "lightcurves",
+    "period doubling",
+    "aliasing",
+    "machine learning",
+    "LCDB"
+  ],
+  "access_right": "open",
+  "related_identifiers": [
+    {
+      "identifier": "arXiv:2612.40184",
+      "relation": "isSupplementTo",
+      "scheme": "arxiv",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "10.48550/arXiv.2612.40184",
+      "relation": "isSupplementTo",
+      "scheme": "doi",
+      "resource_type": "publication-preprint"
+    }
+  ]
 }

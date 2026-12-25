@@ -20,3 +20,18 @@ identifiers:
 license:
   - MIT
   - CC-BY-4.0
+preferred-citation:
+  type: article
+  title: "A reliability score for Gaia DR4 asteroid rotation periods: period doubling and scanning-law aliases"
+  authors:
+    - family-names: Chawla
+      given-names: Sehaj Hitesh
+      orcid: "https://orcid.org/0009-0009-6806-8566"
+  year: 2026
+  journal: "arXiv e-prints"
+  identifiers:
+    - type: other
+      value: "arXiv:2612.40184"
+    - type: doi
+      value: "10.48550/arXiv.2612.40184"
+  url: "https://arxiv.org/abs/2612.40184"
